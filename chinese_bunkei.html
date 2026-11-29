@@ -357,13 +357,19 @@ var BANK=[
 {zh:'最好早啲瞓',ja:'早く寝たほうがよい',s:['早く 寝','ですよ'],a:'たほうがいい',o:['たほうがいい','るつもり','ないで','ながら'],
  ezh:'建議用 た形 ＋ ほうがいい。',eja:'助言は た形＋ほうがいい。'}
 ];
+
+var UI_MEANS=["進行／狀態","請……","可以……（許可）","禁止","……之後","事先做","完成／遺憾","試著做","授受表達","動作結果的狀態","請不要……","必須……","不必……","最好不要……","沒有做……就……","曾經……","……之後","列舉事例","最好……","如果……","能夠……","……之前","打算……","一……就……","決定……","想要……","一邊……一邊……","邀請","為了……去／來","容易／難以……","過度……"], UI_TR=["正在吃飯","請稍等","可以拍照嗎？","這裡禁止吸煙","吃完飯再去","事先預訂飯店","全部吃完了","試穿這件衣服","老師教了我","窗戶被打開著","請不要擔心","明天必須早起","明天不必來","最好不要勉強自己","沒有吃早餐就出去了","去過日本","工作結束後見面","看電影、購物等等","最好早點睡","如果下雨就不去","會說日語","睡前刷牙","打算明年去日本","一到春天櫻花就開","決定每天跑步","想吃壽司","一邊聽音樂一邊學習","要一起去嗎？","去看電影","這本書容易讀","昨天吃太多了"], UI_NOTES=["也可表示狀態，例如「結婚しています」表示已婚。","","","","表示未來的先後順序時，這裡使用て形。","","口語中也常縮略為「〜ちゃう」。","","表示受益、授予或接受幫助，應注意人物關係。","表示某人有意做出的動作所留下的狀態。","","口語中可縮略為「〜なきゃ」。","","","","表示經驗，與中文的「過」相近。","","列出部分事例，不表示所有活動。","","這個例子表示未來可能發生的條件。","也可以使用可能形「話せます」。","「前に」接辭書形，「あとで」接た形。","","用於表達自然結果或習慣等。","","常用來表達說話人的願望；第三者的願望有不同表達方式。","兩個動作通常由同一人進行。","「ませんか」可用於委婉邀請。","","",""], UI_FORMS=["可連接多種表達方式。","用於否定、禁止或義務等。","除了過去，也用於經驗、條件和列舉。","字典中使用的基本形式，可接「前に」等。","去掉「ます」後的部分，可接「たい」「ながら」等。"], UI_QUIZ=[["請稍等","請求時使用「〜てください」。"],["曾經去過日本","經驗使用た形＋ことがある。"],["吃完飯再去","表示先後順序時使用「てから」。"],["想吃壽司","願望使用ます形＋たい。"],["睡前刷牙","「前に」接辭書形。"],["請不要擔心","請求對方不做某事時使用「〜ないでください」。"],["一邊聽音樂一邊學習","同時進行使用ます形＋ながら。"],["如果下雨就不去","條件可以使用「〜たら」。"],["事先預訂飯店","事先做某事使用「〜ておく」。"],["最好早點睡","建議可以使用た形＋ほうがいい。"]];
+FORMS.forEach(function(f,i){f.zh=['て形','ない形','た形','辭書形','ます形（去掉ます）'][i];f.dzh=UI_FORMS[i];});
+USES.forEach(function(u,i){u.mzh=UI_MEANS[i];u.trzh=UI_TR[i];u.czh=UI_NOTES[i];});
+BANK.forEach(function(q,i){q.zh=UI_QUIZ[i][0];q.ezh=UI_QUIZ[i][1];});
+
 function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
 var QZ={q:[],i:0,ok:0};
 function newRound(){QZ={q:shuffle(BANK.slice()).slice(0,8),i:0,ok:0};drawQ();}
 function drawQ(){
   var q=QZ.q[QZ.i];
   document.getElementById('qn').textContent=T('第 '+(QZ.i+1)+' / '+QZ.q.length+' 題','第 '+(QZ.i+1)+' / '+QZ.q.length+' 問');
-  document.getElementById('qsc').textContent=T('答啱 '+QZ.ok,'正解 '+QZ.ok);
+  document.getElementById('qsc').textContent=T('答對 '+QZ.ok,'正解 '+QZ.ok);
   document.getElementById('qzh').textContent=T(q.zh,q.ja);
   document.getElementById('qs').innerHTML=q.s[0]+'<span class="blank">？</span>'+q.s[1];
   var w=document.getElementById('qo'); w.innerHTML='';
@@ -389,9 +395,9 @@ function ans(o,btn){
   var f=document.getElementById('qf');
   f.innerHTML=(o===q.a?'⭕ ':'❌ ')+T(q.ezh,q.eja);
   f.className='q-fb show';
-  document.getElementById('qsc').textContent=T('答啱 '+QZ.ok,'正解 '+QZ.ok);
+  document.getElementById('qsc').textContent=T('答對 '+QZ.ok,'正解 '+QZ.ok);
   var n=document.getElementById('qnext');
-  n.textContent=(QZ.i>=QZ.q.length-1)?T('睇結果','結果を見る'):T('下一題 ›','つぎへ ›');
+  n.textContent=(QZ.i>=QZ.q.length-1)?T('查看結果','結果を見る'):T('下一題 ›','つぎへ ›');
   n.className='q-next show';
 }
 document.getElementById('qnext').onclick=function(){
@@ -406,11 +412,11 @@ function done(){
   document.getElementById('qo').innerHTML='';
   var f=document.getElementById('qf');
   f.innerHTML='<b>'+QZ.ok+' / '+QZ.q.length+'</b>　'+
-    (QZ.ok>=7?T('已經識得由「形」搵用法。','形から用法を引けています。')
-             :T('返上面揀返個形，睇多次。','上で形を選び直して、もう一度どうぞ。'));
+    (QZ.ok>=7?T('可以根據動詞形式查找用法。','形から用法を引けています。')
+             :T('請返回上方選擇形式，再複習一次。','上で形を選び直して、もう一度どうぞ。'));
   f.className='q-fb show';
   var n=document.getElementById('qnext');
-  n.textContent=T('再嚟一次','もう一度'); n.className='q-next show';
+  n.textContent=T('再試一次','もう一度'); n.className='q-next show';
   n.onclick=function(){newRound(); n.onclick=nextH;};
 }
 var nextH=document.getElementById('qnext').onclick;

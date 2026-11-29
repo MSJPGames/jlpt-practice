@@ -10,7 +10,7 @@
 <meta property="og:locale" content="zh_HK">
 <meta property="og:url" content="https://msjpgames.github.io/jlpt-practice/chinese_start.html">
 <meta property="og:title" content="用中文底子學日文">
-<meta property="og:description" content="識中文，學日文一開始就贏咗一大截。詞彙、漢字、音讀點樣用得着，同形異義詞有幾危險，呢版一次講清楚。">
+<meta property="og:description" content="利用中文基礎學習日語：認識漢字、詞彙、音讀和同形異義詞。">
 <meta property="og:image" content="https://msjpgames.github.io/jlpt-practice/og_chinese_start.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -18,7 +18,7 @@
 <meta name="twitter:title" content="用中文底子學日文">
 <meta name="twitter:description" content="識中文，學日文一開始就贏咗一大截。詞彙、漢字、音讀點樣用得着，同形異義詞有幾危險，呢版一次講清楚。">
 <meta name="twitter:image" content="https://msjpgames.github.io/jlpt-practice/og_chinese_start.png">
-<meta name="description" content="識中文，學日文本身已經贏咗一大截：詞彙、漢字、音讀都通。但係都有陷阱——同形異義詞、新字體、助詞。呢版話你知邊啲用得着，邊啲要小心。">
+<meta name="description" content="利用中文基礎學習日語：認識漢字、詞彙、音讀和同形異義詞。">
 <style>
   :root{
     --bg:#F7F5F0; --surface:#FFFFFF; --ink:#1C1C1C; --muted:#5C5750; --hint:#9E9890;
@@ -114,9 +114,11 @@
   footer{margin-top:54px;padding-top:22px;border-top:1px solid var(--line);
     font-size:12.5px;color:var(--hint);line-height:1.8;}
   footer a{color:var(--teal);}
-  .ja,.zh{display:none;}
+  .ja,.zh,.zhs{display:none;}
   body.lang-zh .zh{display:revert;}
   body.lang-ja .ja{display:revert;}
+  body.lang-zhs .zhs{display:revert;}
+  @media(max-width:420px){.langbar-in{flex-wrap:wrap;}.lb{padding:5px 8px;}}
   @media (prefers-reduced-motion:reduce){*{transition:none!important;}}
 </style>
 </head>
@@ -124,9 +126,10 @@
 
 <div class="langbar"><div class="langbar-in">
   <button class="lb on" id="bZh" type="button">繁體中文</button>
+  <button class="lb" id="bZhs" type="button">简体中文</button>
   <button class="lb" id="bJa" type="button">日本語</button>
   <span class="navs">
-    <a class="home" href="index.html">🏠 <span class="zh">首頁</span><span class="ja">トップ</span></a>
+    <a class="home" href="index.html">🏠 <span class="zh">首頁</span><span class="zhs">首页</span><span class="ja">トップ</span></a>
   </span>
 </div></div>
 
@@ -134,92 +137,92 @@
 
 <header>
   <div class="kicker">中文 × 日本語</div>
-  <h1><span class="zh">用中文底子學日文</span><span class="ja">中国語の下地で日本語を学ぶ</span></h1>
+  <h1><span class="zh">利用中文基礎學習日語</span><span class="zhs">利用中文基础学习日语</span><span class="ja">中国語の下地で日本語を学ぶ</span></h1>
   <p class="sub">
-    <span class="zh">識中文，學日文一開始就贏咗一大截。但係贏喺邊、輸喺邊，好少人講清楚。呢版就係講呢樣。</span>
+    <span class="zh">中文知識可以幫助你學習日語，但相似之處也可能造成誤解。這裡介紹可以利用的基礎，以及需要留意的差異。</span><span class="zhs">中文知识可以帮助你学习日语，但相似之处也可能造成误解。这里介绍可以利用的基础，以及需要留意的差异。</span>
     <span class="ja">中国語ができれば、日本語学習は最初から大きく有利です。ただ、どこが有利でどこが落とし穴かを、はっきり説明したものは多くありません。このページはそれを扱います。</span>
   </p>
 </header>
 
 <div class="three">
   <div class="tc g">
-    <div class="tt"><span class="zh">用得着</span><span class="ja">使えるもの</span></div>
-    <div class="tb"><span class="zh">詞彙、漢字、音讀嘅規律</span><span class="ja">語彙・漢字・音読みの規則</span></div>
+    <div class="tt"><span class="zh">可以利用</span><span class="zhs">可以利用</span><span class="ja">使えるもの</span></div>
+    <div class="tb"><span class="zh">詞彙、漢字和音讀的對應</span><span class="zhs">词汇、汉字和音读的对应</span><span class="ja">語彙・漢字・音読みの規則</span></div>
   </div>
   <div class="tc w">
-    <div class="tt"><span class="zh">要調整</span><span class="ja">調整が要るもの</span></div>
-    <div class="tb"><span class="zh">字形（新字體）、讀音有兩套</span><span class="ja">字体（新字体）・読みが二系統</span></div>
+    <div class="tt"><span class="zh">需要注意</span><span class="zhs">需要注意</span><span class="ja">調整が要るもの</span></div>
+    <div class="tb"><span class="zh">字形差異、漢字的多種讀法</span><span class="zhs">字形差异、汉字的多种读法</span><span class="ja">字体（新字体）・読みが二系統</span></div>
   </div>
   <div class="tc b">
-    <div class="tt"><span class="zh">要由零開始</span><span class="ja">ゼロから要るもの</span></div>
-    <div class="tb"><span class="zh">助詞、動詞變化、敬語</span><span class="ja">助詞・動詞の活用・敬語</span></div>
+    <div class="tt"><span class="zh">需要學習</span><span class="zhs">需要学习</span><span class="ja">ゼロから要るもの</span></div>
+    <div class="tb"><span class="zh">助詞、動詞活用和敬語</span><span class="zhs">助词、动词活用和敬语</span><span class="ja">助詞・動詞の活用・敬語</span></div>
   </div>
 </div>
 
-<h2><span class="zh">一、你已經識咗好多字</span><span class="ja">一、すでに多くの語を知っている</span></h2>
+<h2><span class="zh">一、利用已知的漢字詞</span><span class="zhs">一、利用已知的汉字词</span><span class="ja">一、すでに多くの語を知っている</span></h2>
 <p>
-  <span class="zh">日文有大量詞語同中文完全一樣，意思都一樣。你唔使學，一睇就明。</span>
-  <span class="ja">日本語には、中国語とまったく同じ形で意味も同じ語が大量にあります。学ばなくても見れば分かります。</span>
+  <span class="zh">日語中有不少漢字詞與中文的寫法和意思相近。它們可以成為理解詞彙的起點，但用法和讀音仍需要確認。</span><span class="zhs">日语中有不少汉字词与中文的写法和意思相近。它们可以成为理解词汇的起点，但用法和读音仍需要确认。</span>
+  <span class="ja">日本語には、中国語と形や意味が似た漢字語が多くあります。意味の推測に役立ちますが、読み方や使い方は確認しましょう。</span>
 </p>
 <div class="chips" id="sameChips"></div>
 <p class="lead" style="margin-top:14px;">
-  <span class="zh">呢個唔係小優勢。歐美嘅學習者要一個一個記，你係直接跳過。</span>
-  <span class="ja">これは小さな利点ではありません。欧米の学習者が一つずつ覚える部分を、丸ごと飛ばせます。</span>
+  <span class="zh">熟悉漢字有助於理解和記憶，但即使字形相同，意思與用法也不一定完全相同。</span><span class="zhs">熟悉汉字有助于理解和记忆，但即使字形相同，意思与用法也不一定完全相同。</span>
+  <span class="ja">漢字の知識は手がかりになりますが、形が似ていても意味や使い方が異なることがあります。</span>
 </p>
 
-<h2><span class="zh">二、音讀有規律，估得到</span><span class="ja">二、音読みは規則で予測できる</span></h2>
+<h2><span class="zh">二、利用漢字讀音的對應</span><span class="zhs">二、利用汉字读音的对应</span><span class="ja">二、音読みは規則で予測できる</span></h2>
 <p>
-  <span class="zh">日文漢字嘅「音讀」，係一千幾年前由中國傳過去嘅。所以同中文有系統性嘅對應。</span>
+  <span class="zh">日語漢字的音讀與歷史上的漢語讀音有關。某些中文讀音與日語音讀存在規律性的對應，但不能套用於所有漢字。</span><span class="zhs">日语汉字的音读与历史上的汉语读音有关。某些中文读音与日语音读存在规律性的对应，但不能套用于所有汉字。</span>
   <span class="ja">日本語の漢字の「音読み」は、千数百年前に中国から伝わった音です。だから中国語と体系的に対応しています。</span>
 </p>
 <div class="callout">
-  <span class="zh"><b>如果你講廣東話，優勢仲大。</b>廣東話保留咗入聲（-p / -t / -k），所以你睇個粵音就估到日文個「っ」、「ん」定係長音。學 ho<b>k</b> → がく（が<b>っ</b>こう）、三 saa<b>m</b> → さん、東 du<b>ng</b> → と<b>う</b>。普通話冇晒呢啲收音，做唔到。</span>
-  <span class="ja"><b>広東語話者なら、利点はさらに大きくなります。</b>広東語には入声（-p / -t / -k）が残っているので、粤音を見れば日本語の「っ」「ん」長音が予測できます。學 ho<b>k</b> → がく（が<b>っ</b>こう）、三 saa<b>m</b> → さん、東 du<b>ng</b> → と<b>う</b>。普通話ではこの韻尾が失われていて、これができません。</span>
+  <span class="zh"><b>廣東話話者的補充：</b>廣東話保留了入聲韻尾（-p / -t / -k）等特徵，可以作為推測部分日語音讀的線索。例如學 hok → がく／がっこう。其他韻尾也有對應的例子，如三 saam → さん、東 dung → とう。這些只是傾向，讀音仍需查證。</span><span class="zhs"><b>粤语使用者的补充：</b>粤语保留了入声韵尾（-p / -t / -k）等特征，可以作为推测部分日语音读的线索。例如學 hok → がく／がっこう。其他韵尾也有对应的例子，如三 saam → さん、東 dung → とう。这些只是倾向，读音仍需查证。</span>
+  <span class="ja"><b>広東語話者向けの補足：</b>広東語の入声韻尾などは、一部の日本語の音読みを推測する手がかりになります。例えば學 hok → がく／がっこう、三 saam → さん、東 dung → とう。ただし対応には例外があり、読みの確認が必要です。</span>
 </div>
 
-<h2><span class="zh">三、但係字形變咗</span><span class="ja">三、ただし字体が変わっている</span></h2>
+<h2><span class="zh">三、注意字形差異</span><span class="zhs">三、注意字形差异</span><span class="ja">三、ただし字体が変わっている</span></h2>
 <p>
-  <span class="zh">日文用嘅係<strong>新字體</strong>，同繁體唔同，亦<strong>唔等於</strong>大陸嘅簡體字。</span>
+  <span class="zh">日語中常用的<strong>新字體</strong>與繁體字、簡體字有相同的地方，也有不同的地方。</span><span class="zhs">日语中常用的<strong>新字体</strong>与繁体字、简体字有相同的地方，也有不同的地方。</span>
   <span class="ja">日本語で使うのは<strong>新字体</strong>で、繁体字とも違い、中国の簡体字とも<strong>同じではありません</strong>。</span>
 </p>
 <div class="ff" id="shinBox"></div>
 <div class="callout w">
-  <span class="zh"><b>上面一半「同」、一半「唔同」。</b>所以唔可以當成簡體字嚟估——啱一半，錯一半。要當佢係第三套字。</span>
+  <span class="zh"><b>下表中有些字的日本新字體與簡體字相同，有些則不同。</b>不要只根據其中一套字形推測，遇到不確定的字應查證。</span><span class="zhs"><b>下表中有些字的日本新字体与简体字相同，有些则不同。</b>不要只根据其中一套字形推测，遇到不确定的字应查证。</span>
   <span class="ja"><b>上の表は半分が「同じ」、半分が「ちがう」です。</b>だから簡体字として推測すると半分外れます。第三の字体だと考えてください。</span>
 </div>
 
-<h2><span class="zh">四、最危險：同形異義</span><span class="ja">四、最も危ないのは同形異義語</span></h2>
+<h2><span class="zh">四、小心同形異義詞</span><span class="zhs">四、小心同形异义词</span><span class="ja">四、最も危ないのは同形異義語</span></h2>
 <p class="lead">
-  <span class="zh">呢度先係中文母語者真正嘅陷阱。字一模一樣，意思完全唔同——而且因為你「睇得明」，所以唔會查字典。</span>
+  <span class="zh">有些日語和中文詞語字形相同或相近，意思卻不同。即使看起來熟悉，也要留意語境並查證。</span><span class="zhs">有些日语和中文词语字形相同或相近，意思却不同。即使看起来熟悉，也要留意语境并查证。</span>
   <span class="ja">中国語話者にとって本当の落とし穴はここです。字がまったく同じで意味が違う。しかも「読めてしまう」ので、辞書を引きません。</span>
 </p>
 <div class="ff" id="ffBox"></div>
 
-<h2><span class="zh">五、要由零開始嘅三樣</span><span class="ja">五、ゼロから必要な三つ</span></h2>
+<h2><span class="zh">五、需要學習的三個重點</span><span class="zhs">五、需要学习的三个重点</span><span class="ja">五、ゼロから必要な三つ</span></h2>
 <p>
-  <span class="zh">講咗咁多優勢，都要老實講返：以下三樣，中文完全幫唔到手。</span>
+  <span class="zh">漢字詞可以提供幫助，但學習以下內容時，還需要了解日語的表達方式。</span><span class="zhs">汉字词可以提供帮助，但学习以下内容时，还需要了解日语的表达方式。</span>
   <span class="ja">利点を並べましたが、正直に言うと、次の三つは中国語がまったく助けになりません。</span>
 </p>
-<h3><span class="zh">① 助詞（は・が・を・に・で）</span><span class="ja">① 助詞（は・が・を・に・で）</span></h3>
-<p><span class="zh">中文靠語序，日文靠助詞。呢個係最大嘅分別，亦係最難嘅一關。</span>
-   <span class="ja">中国語は語順で示し、日本語は助詞で示します。ここが最大の違いで、最も難しい関門です。</span></p>
-<h3><span class="zh">② 動詞變化</span><span class="ja">② 動詞の活用</span></h3>
-<p><span class="zh">中文動詞唔變形。日文一個動詞可以變十幾個樣。呢個要死練。</span>
+<h3><span class="zh">① 助詞（は・が・を・に・で）</span><span class="zhs">① 助词（は・が・を・に・で）</span><span class="ja">① 助詞（は・が・を・に・で）</span></h3>
+<p><span class="zh">日語使用助詞表示詞語之間的關係。中文與日語都使用語序，但表達方式有所不同。</span><span class="zhs">日语使用助词表示词语之间的关系。中文与日语都使用语序，但表达方式有所不同。</span>
+   <span class="ja">日本語では助詞が語と語の関係を表します。中国語と日本語では語順や助詞の働きが異なります。</span></p>
+<h3><span class="zh">② 動詞活用</span><span class="zhs">② 动词活用</span><span class="ja">② 動詞の活用</span></h3>
+<p><span class="zh">日語動詞會根據時態、否定等意思改變形式，需要逐步學習和練習。</span><span class="zhs">日语动词会根据时态、否定等意思改变形式，需要逐步学习和练习。</span>
    <span class="ja">中国語の動詞は形を変えません。日本語は一つの動詞が十数通りに変化します。ここは反復するしかありません。</span></p>
-<h3><span class="zh">③ 敬語</span><span class="ja">③ 敬語</span></h3>
-<p><span class="zh">中文都有禮貌講法，但係日文係成套語法系統，唔係換個詞咁簡單。</span>
+<h3><span class="zh">③ 敬語</span><span class="zhs">③ 敬语</span><span class="ja">③ 敬語</span></h3>
+<p><span class="zh">中文和日語都有表達禮貌的方式；日語敬語還涉及動詞形式及說話人與對象的關係。</span><span class="zhs">中文和日语都有表达礼貌的方式；日语敬语还涉及动词形式及说话人与对象的关系。</span>
    <span class="ja">中国語にも丁寧な言い方はありますが、日本語の敬語は文法体系そのもので、語を置きかえるだけでは済みません。</span></p>
 
-<h2><span class="zh">由邊度開始</span><span class="ja">どこから始めるか</span></h2>
+<h2><span class="zh">從哪裡開始</span><span class="zhs">从哪里开始</span><span class="ja">どこから始めるか</span></h2>
 <p>
-  <span class="zh">呢個網站大部分內容係日文寫嘅，不過因為有漢字，中文母語者其實睇得明大半。下面標咗邊啲版有中文。</span>
-  <span class="ja">このサイトの多くは日本語で書かれていますが、漢字があるので中国語話者は大半が読めます。下に、中国語があるページを示しました。</span>
+  <span class="zh">以下是站內的學習資源。部分頁面以廣東話口語或日語說明，請參考各項標示。</span><span class="zhs">以下是站内的学习资源。部分页面以粤语口语或日语说明，请参考各项标示。</span>
+  <span class="ja">このサイトの多くは日本語で書かれていますが、漢字があるので一部のページは広東語の口語または日本語で書かれています。下の案内をご確認ください。</span>
 </p>
 <div class="cards" id="cardBox"></div>
 
 <footer>
   <p>
-    <span class="zh">同形異義詞嘅中文意思，以香港・台灣嘅用法為準；大陸用法可能略有出入。　本頁嘅解說、例句同練習，係根據一般嘅日本語學同漢語學嘅記述，由本站自行整理同撰寫，冇直接引用任何一份資料。</span>
+    <span class="zh">同形異義詞在不同地區的用法可能不同；表中僅列出部分常見意思。日語例詞使用日本字形，請留意與中文的字形差異。</span><span class="zhs">同形异义词在不同地区的用法可能不同；表中仅列出部分常见意思。日语例词使用日本字形，请留意与中文的字形差异。</span>
     <span class="ja">同形異義語の中国語の意味は、香港・台湾の用法を基準にしています。中国大陸の用法とは異なる場合があります。　本ページの解説・例文・練習は、一般的な日本語学および中国語学の記述にもとづき、当サイトが独自に整理・執筆したものです。特定の資料からの引用はありません。</span>
   </p>
   <p>© 日本語の部屋</p>
@@ -229,17 +232,19 @@
 
 <script>
 /* ---------- 言語 ---------- */
-var LS='nnh_zh_lang';
+var LS='nnh_zh_start_lang';
 function setLang(l){
   document.body.className='lang-'+l;
   document.getElementById('bZh').classList.toggle('on',l==='zh');
   document.getElementById('bJa').classList.toggle('on',l==='ja');
-  document.documentElement.lang=(l==='ja')?'ja':'zh-Hant';
+  document.getElementById('bZhs').classList.toggle('on',l==='zhs');
+  document.documentElement.lang=l==='ja'?'ja':l==='zhs'?'zh-Hans':'zh-Hant';
   try{localStorage.setItem(LS,l);}catch(e){}
   draw();
 }
 function T(zh,ja){return document.body.className==='lang-ja'?ja:zh;}
 document.getElementById('bZh').onclick=function(){setLang('zh');};
+document.getElementById('bZhs').onclick=function(){setLang('zhs');};
 document.getElementById('bJa').onclick=function(){setLang('ja');};
 
 /* ---------- データ ---------- */
@@ -319,6 +324,11 @@ var CARDS=[
  dja:'声調・音読み・倉頡はこちらに。',lang:'zh'}
 ];
 
+
+var JT=["書信","學習","沒問題","女兒","蒸汽火車","報紙","老師、醫生","堅固、耐用","妨礙、打擾","胡蘿蔔","考慮、研究","給人添麻煩","方便、利益","團結","手工製作","熱水","跑","郵票"], JS=["书信","学习","没问题","女儿","蒸汽火车","报纸","老师、医生","坚固、耐用","妨碍、打扰","胡萝卜","考虑、研究","给人添麻烦","方便、利益","团结","手工制作","热水","跑","邮票"], CT=["衛生紙（部分地區）","勉強、強迫","男子漢","母親（部分用法）","汽車","新聞消息","男性的敬稱；亦可稱教師等","丈夫","邪惡的魔物","人參（藥用植物）","檢查並反省","困惑","價錢低","結束","工作、職業","湯（飲食）","行走","字面意思：切到手"], CS=["卫生纸（部分地区）","勉强、强迫","男子汉","母亲（部分用法）","汽车","新闻消息","男性的敬称；亦可称教师等","丈夫","邪恶的魔物","人参（药用植物）","检查并反省","困惑","价钱低","结束","工作、职业","汤（饮食）","行走","字面意思：切到手"];
+var CARDT=["片假名與外來語","日語動詞活用","各種動詞形式的用法","日語助詞","日語敬語","從廣東話理解日語音讀","音讀猜猜遊戲","用倉頡字根看日本漢字","垃圾分類遊戲（九種語言）","日語遊戲","學習日語","廣東話頁面"], CARDSIMP=["片假名与外来语","日语动词活用","各种动词形式的用法","日语助词","日语敬语","从粤语理解日语音读","音读猜猜游戏","用仓颉字根看日本汉字","垃圾分类游戏（九种语言）","日语游戏","学习日语","粤语页面"], DESCT=["香港音譯與日語外來語的對照。","動詞分類、て形和「ている」的用法。","按動詞形式整理各種句型。","助詞的用法和中文對照。","尊敬語、謙讓語與內外關係。","廣東話韻尾與部分日語音讀的對應。","根據粵音猜測日語音讀。","倉頡字根與日本漢字字形。","在遊戲中學習日本的垃圾分類。","假名、漢字及詞彙遊戲。","文字、語法、會話及JLPT對策。","廣東話聲調、音讀和倉頡等資源。"], DESCS=["香港音译与日语外来语的对照。","动词分类、て形和「ている」的用法。","按动词形式整理各种句型。","助词的用法和中文对照。","尊敬语、谦让语与内外关系。","粤语韵尾与部分日语音读的对应。","根据粤音猜测日语音读。","仓颉字根与日本汉字字形。","在游戏中学习日本的垃圾分类。","假名、汉字及词汇游戏。","文字、语法、会话及JLPT对策。","粤语声调、音读和仓颉等资源。"];
+function C(t,s,j){return document.body.className==='lang-ja'?j:document.body.className==='lang-zhs'?s:t;}
+
 /* ---------- 描画 ---------- */
 function draw(){
   document.getElementById('sameChips').innerHTML=SAME.map(function(s){
@@ -326,41 +336,41 @@ function draw(){
   }).join('');
 
   document.getElementById('shinBox').innerHTML=
-    '<div class="ff-row ff-h"><div class="ff-w">'+T('繁體','繁体')+'</div>'+
-    '<div class="ff-jp">'+T('日本（新字體）','日本（新字体）')+'</div>'+
-    '<div class="ff-zh">'+T('大陸（簡體）','中国（簡体字）')+'</div></div>'+
+    '<div class="ff-row ff-h"><div class="ff-w">'+C('繁體','繁体','繁体')+'</div>'+
+    '<div class="ff-jp">'+C('日本（新字體）','日本（新字体）','日本（新字体）')+'</div>'+
+    '<div class="ff-zh">'+C('簡體','简体','中国（簡体字）')+'</div></div>'+
     SHIN.map(function(s){
       var same=(s.j===s.c);
       return '<div class="ff-row"><div class="ff-w"><b>'+s.t+'</b></div>'+
         '<div class="ff-jp" style="font-size:23px;font-weight:800;">'+s.j+
           '<span style="font-size:11px;font-weight:700;margin-left:7px;color:'+
           (same?'var(--good)':'var(--bad)')+';">'+
-          T(same?'同':'唔同', same?'同じ':'ちがう')+'</span></div>'+
+          C(same?'相同':'不同',same?'相同':'不同',same?'同じ':'ちがう')+'</span></div>'+
         '<div class="ff-zh" style="font-size:23px;font-weight:800;'+
           (same?'color:var(--hint);':'')+'">'+s.c+'</div></div>';
     }).join('');
 
   document.getElementById('ffBox').innerHTML=
     '<div class="ff-row ff-h"><div class="ff-w">'+T('字','語')+'</div>'+
-    '<div class="ff-jp">'+T('日文意思','日本語での意味')+'</div>'+
-    '<div class="ff-zh">'+T('中文意思','中国語での意味')+'</div></div>'+
-    FF.map(function(f){
+    '<div class="ff-jp">'+C('日語意思','日语意思','日本語での意味')+'</div>'+
+    '<div class="ff-zh">'+C('中文意思','中文意思','中国語での意味')+'</div></div>'+
+    FF.map(function(f,i){
       return '<div class="ff-row"><div class="ff-w"><b>'+f.w+'</b><span class="rd">'+f.r+'</span></div>'+
-        '<div class="ff-jp">'+T(f.jp.zh,f.jp.ja)+'</div>'+
-        '<div class="ff-zh">'+T(f.zhm.zh,f.zhm.ja)+'</div></div>';
+        '<div class="ff-jp">'+C(JT[i],JS[i],f.jp.ja)+'</div>'+
+        '<div class="ff-zh">'+C(CT[i],CS[i],f.zhm.ja)+'</div></div>';
     }).join('');
 
-  document.getElementById('cardBox').innerHTML=CARDS.map(function(c){
+  document.getElementById('cardBox').innerHTML=CARDS.map(function(c,i){
     var tag=(c.lang==='zh')
-      ? '<span class="tagl zhok">'+T('有中文','中国語あり')+'</span>'
-      : '<span class="tagl jaonly">'+T('日文介面','日本語のみ')+'</span>';
+      ? '<span class="tagl zhok">'+(i===8?C('多語言','多语言','多言語'):C('廣東話口語','粤语口语','広東語口語'))+'</span>'
+      : '<span class="tagl jaonly">'+C('日語','日语','日本語のみ')+'</span>';
     return '<a class="card" href="'+c.href+'"><span class="ct">'+c.icon+' '+
-      T(c.zh,c.ja)+' '+tag+'</span><span class="cd">'+T(c.dzh,c.dja)+'</span></a>';
+      C(CARDT[i],CARDSIMP[i],c.ja)+' '+tag+'</span><span class="cd">'+C(DESCT[i],DESCS[i],c.dja)+'</span></a>';
   }).join('');
 }
 
 (function(){
-  var l='zh'; try{l=localStorage.getItem(LS)||'zh';}catch(e){}
+  var l='zh'; try{l=localStorage.getItem(LS)||localStorage.getItem('nnh_zh_lang')||'zh';}catch(e){} if(!['zh','zhs','ja'].includes(l))l='zh';
   setLang(l);
 })();
 </script>

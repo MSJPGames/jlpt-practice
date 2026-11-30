@@ -378,7 +378,7 @@ function draw(){
 
   document.getElementById('cardBox').innerHTML=CARDS.map(function(c,i){
     var tag=(c.lang==='zh')
-      ? '<span class="tagl zhok">'+(i===8?C('多語言','多语言','多言語'):C('廣東話口語','粤语口语','広東語口語'))+'</span>'
+      ? '<span class="tagl zhok">'+(i===8?C('多語言','多语言','多言語'):([0,1,2,3,4,7].includes(i)?C('中文・日語','中文・日语','中国語・日本語'):(i===6?C('中文・部分日語','中文・部分日语','中国語・一部日本語'):C('廣東話口語','粤语口语','広東語口語'))))+'</span>'
       : '<span class="tagl jaonly">'+C('日語','日语','日本語のみ')+'</span>';
     return '<a class="card" href="'+c.href+'"><span class="ct">'+c.icon+' '+
       C(CARDT[i],CARDSIMP[i],c.ja)+' '+tag+'</span><span class="cd">'+C(DESCT[i],DESCS[i],c.dja)+'</span></a>';

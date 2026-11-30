@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>粵音估日文音讀 遊戲｜日本語の部屋</title>
+<title>粵音與日語音讀練習｜日本語の部屋</title>
 <link rel="canonical" href="https://msjpgames.github.io/jlpt-practice/onyomi_game.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="日本語の部屋 ・ Nihongo no Heya">
@@ -18,7 +18,7 @@
 <meta name="twitter:title" content="粵音估日文音讀 遊戲">
 <meta name="twitter:description" content="睇住廣東話個音，估日文嘅音讀。三種玩法：估韻尾、估音讀、估促音。漢字110字。">
 <meta name="twitter:image" content="https://msjpgames.github.io/jlpt-practice/og_onyomi_game.png">
-<meta name="description" content="睇住廣東話個音，估日文嘅音讀。三種玩法：估韻尾、估音讀、估促音。">
+<meta name="description" content="比較粵音與日語音讀，練習韻尾和促音。">
 <style>
   :root{
     --bg:#F7F5F0; --surface:#FFFFFF; --ink:#1C1C1C; --muted:#5C5750; --hint:#9E9890;
@@ -119,9 +119,11 @@
   .weak{margin-top:14px;text-align:left;font-size:13px;color:var(--muted);
     background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:12px 13px;}
   .weak b{color:var(--ink);}
-  .ja,.zh{display:none;}
+  .ja,.zh,.zhs{display:none;}
   body.lang-zh .zh{display:revert;}
   body.lang-ja .ja{display:revert;}
+  body.lang-zhs .zhs{display:revert;}
+  @media(max-width:500px){.langbar-in{flex-wrap:wrap}}
   .hidden{display:none!important;}
   @media (prefers-reduced-motion:reduce){*{transition:none!important;}}
 </style>
@@ -130,10 +132,11 @@
 
 <div class="topbar"><div class="topbar-in">
   <button class="lb on" id="bZh" type="button">繁體中文</button>
+  <button class="lb" id="bZhs" type="button">简体中文</button>
   <button class="lb" id="bJa" type="button">日本語</button>
   <span class="navs">
-    <a class="back" href="onyomi_cantonese.html">‹ <span class="zh">解說</span><span class="ja">解説</span></a>
-    <a class="back" href="index.html">🏠 <span class="zh">首頁</span><span class="ja">トップ</span></a>
+    <a class="back" href="onyomi_cantonese.html">‹ <span class="zh">解說</span><span class="zhs">解说</span><span class="ja">解説</span></a>
+    <a class="back" href="index.html">🏠 <span class="zh">首頁</span><span class="zhs">首页</span><span class="ja">トップ</span></a>
   </span>
 </div></div>
 
@@ -141,39 +144,37 @@
 
 <header>
   <div class="kicker">粵語 × 日語 · 音讀</div>
-  <h1><span class="zh">粵音估日文音讀</span><span class="ja">広東語で音読みを当てる</span></h1>
-  <p class="sub"><span class="zh">識廣東話，你已經有晒工具。</span><span class="ja">広東語ができれば、道具はもう手元にあります。</span></p>
+  <h1><span class="zh">從粵音推測日語音讀</span><span class="zhs">从粤音推测日语音读</span><span class="ja">広東語で音読みを当てる</span></h1>
+  <p class="sub"><span class="zh">利用廣東話讀音，練習觀察部分漢字音的對應。</span><span class="zhs">利用广东话读音，练习观察部分汉字音的对应。</span><span class="ja">広東語ができれば、道具はもう手元にあります。</span></p>
 </header>
 
 <!-- 選択 -->
 <section id="menu">
   <div class="lvrow">
-    <button class="lvb on" data-lv="1" type="button"><span class="zh">初級</span><span class="ja">やさしい</span></button>
-    <button class="lvb" data-lv="2" type="button"><span class="zh">中級</span><span class="ja">ふつう</span></button>
-    <button class="lvb" data-lv="3" type="button"><span class="zh">全部</span><span class="ja">ぜんぶ</span></button>
+    <button class="lvb on" data-lv="1" type="button"><span class="zh">初級</span><span class="zhs">初级</span><span class="ja">やさしい</span></button>
+    <button class="lvb" data-lv="2" type="button"><span class="zh">中級</span><span class="zhs">中级</span><span class="ja">ふつう</span></button>
+    <button class="lvb" data-lv="3" type="button"><span class="zh">全部</span><span class="zhs">全部</span><span class="ja">ぜんぶ</span></button>
   </div>
   <div class="modes">
     <button class="mode" data-m="coda" type="button">
-      <span class="mn"><span class="ic">🎯</span><span class="zh">估韻尾</span><span class="ja">韻尾あて</span></span>
-      <span class="md"><span class="zh">睇粵音，估日文個尾係「く・つ・う・ん・長音」邊種。</span><span class="ja">広東語の音を見て、日本語の末尾が「く・つ・う・ん・長音」のどれか当てます。</span></span>
+      <span class="mn"><span class="ic">🎯</span><span class="zh">推測韻尾</span><span class="zhs">推测韵尾</span><span class="ja">韻尾あて</span></span>
+      <span class="md"><span class="zh">根據粵音韻尾，選擇此練習所對應的日語音讀類型。</span><span class="zhs">根据粤音韵尾，选择此练习所对应的日语音读类型。</span><span class="ja">広東語の音を見て、日本語の末尾が「く・つ・う・ん・長音」のどれか当てます。</span></span>
       <span class="mex">學 hok6 → ？</span>
     </button>
     <button class="mode" data-m="on" type="button">
-      <span class="mn"><span class="ic">🔤</span><span class="zh">估音讀</span><span class="ja">音読みあて</span></span>
-      <span class="md"><span class="zh">直接估成個音讀點讀。</span><span class="ja">音読みそのものを当てます。</span></span>
+      <span class="mn"><span class="ic">🔤</span><span class="zh">推測音讀</span><span class="zhs">推测音读</span><span class="ja">音読みあて</span></span>
+      <span class="md"><span class="zh">選擇漢字的日語音讀。</span><span class="zhs">选择汉字的日语音读。</span><span class="ja">音読みそのものを当てます。</span></span>
       <span class="mex">學 hok6 → がく／がつ／こう／かん</span>
     </button>
     <button class="mode" data-m="soku" type="button">
-      <span class="mn"><span class="ic">⚡</span><span class="zh">估促音</span><span class="ja">促音あて</span></span>
-      <span class="md"><span class="zh">呢個詞有冇「っ」？學校 定 学生？</span><span class="ja">この熟語に「っ」は入るか。学校か、学生か。</span></span>
+      <span class="mn"><span class="ic">⚡</span><span class="zh">辨認促音</span><span class="zhs">辨认促音</span><span class="ja">促音あて</span></span>
+      <span class="md"><span class="zh">判斷詞語的讀音是否含有「っ」。</span><span class="zhs">判断词语的读音是否含有「っ」。</span><span class="ja">この熟語に「っ」は入るか。学校か、学生か。</span></span>
       <span class="mex">学校 → がっこう／がくこう</span>
     </button>
   </div>
   <div class="hintbox">
-    <span class="zh"><b>唔記得規則？</b>　-k / -t / -p → 「っ」が出る　·　-m / -n → 「ん」　·　-ng → 長音。<br>
-      詳細睇 <a href="onyomi_cantonese.html">解說頁</a>。</span>
-    <span class="ja"><b>規則を忘れたら：</b>　-k / -t / -p →「っ」が出る　·　-m / -n →「ん」　·　-ng → 長音。<br>
-      詳しくは <a href="onyomi_cantonese.html">解説ページ</a>。</span>
+    <span class="zh"><b>提示：</b>粵音韻尾與部分日語漢字音存在對應，但有例外。「っ」還取決於詞語及後續音，請按例詞確認。<br>詳見<a href="onyomi_cantonese.html">解說頁</a>。</span><span class="zhs"><b>提示：</b>粤音韵尾与部分日语汉字音存在对应，但有例外。「っ」还取决于词语及后续音，请按例词确认。<br>详见<a href="onyomi_cantonese.html">解说页</a>。</span>
+    <span class="ja"><b>ヒント：</b>粤音の韻尾と日本語の漢字音には対応する傾向がありますが、例外もあります。「っ」は熟語や後続音によって変わります。<br>詳しくは<a href="onyomi_cantonese.html">解説ページ</a>。</span>
   </div>
 </section>
 
@@ -201,8 +202,7 @@
 
 <footer style="margin-top:34px;padding-top:18px;border-top:1px solid var(--line);
   font-size:11.5px;color:var(--hint);line-height:1.85;">
-  <span class="zh">粵拼（Jyutping）根據香港語言學學會（LSHK）嘅方案。<br>
-    漢字嘅音讀同吳音・漢音嘅分類，係本站自行整理同撰寫，冇直接引用任何一份資料。</span>
+  <span class="zh">粵拼採用香港語言學學會（LSHK）方案。日語讀音及例詞可能有多種，請結合詞語確認。</span><span class="zhs">粤拼采用香港语言学学会（LSHK）方案。日语读音及例词可能有多种，请结合词语确认。</span>
   <span class="ja">粤拼（Jyutping）は香港語言学学会（LSHK）方式。<br>
     音読みと呉音・漢音の分類は、当サイトが独自に整理・執筆したものです。特定の資料からの引用はありません。</span>
 </footer>
@@ -217,18 +217,22 @@ function setLang(l){
   document.body.className='lang-'+l;
   document.getElementById('bZh').classList.toggle('on',l==='zh');
   document.getElementById('bJa').classList.toggle('on',l==='ja');
-  document.documentElement.lang=(l==='ja')?'ja':'zh-Hant';
+  document.getElementById('bZhs').classList.toggle('on',l==='zhs');
+  document.documentElement.lang=l==='ja'?'ja':l==='zhs'?'zh-Hans':'zh-Hant';
   try{localStorage.setItem(LS,l);}catch(e){}
   paintStatic(); if(G) draw();
 }
-function T(zh,ja){return document.body.className==='lang-ja'?ja:zh;}
+function T(zh,ja){return document.body.className==='lang-ja'?ja:document.body.className==='lang-zhs'?toSimplified(zh):zh;}
 document.getElementById('bZh').onclick=function(){setLang('zh');};
+document.getElementById('bZhs').onclick=function(){setLang('zhs');};
 document.getElementById('bJa').onclick=function(){setLang('ja');};
 
+var SC=new Map([["返回選擇模式","返回选择模式"],["這個詞語有「っ」嗎？","这个词语有「っ」吗？"],["有「っ」","有「っ」"],["沒有「っ」","没有「っ」"],["日語音讀是什麼？","日语音读是什么？"],["日本字形：","日本字形："],["本練習中的對應類型是？","本练习中的对应类型是？"],["查看結果","查看结果"],["下一題 ›","下一题 ›"],["做得很好。繼續留意例外。","做得很好。继续留意例外。"],["不錯，可以再練習。","不错，可以再练习。"],["可以先複習解說頁，再試一次。","可以先复习解说页，再试一次。"],["需要注意：","需要注意："],["錯誤 ","错误 "],[" 次"," 次"],["答錯的字：","答错的字："],["此字列出的多個讀音均為正確答案，依詞語使用。","此字列出的多个读音均为正确答案，依词语使用。"],["停止","停止"],["再玩一次","再玩一次"],["例：","例："]]);
+function toSimplified(x){return SC.has(x)?SC.get(x):x.replace('答對 ','答对 ').replace(' 題',' 题');}
 function paintStatic(){
   document.getElementById('quit').textContent=T('停止','やめる');
   document.getElementById('again').textContent=T('再玩一次','もう一度');
-  document.getElementById('tomenu').textContent=T('返去揀玩法','選びなおす');
+  document.getElementById('tomenu').textContent=T('返回選擇模式','選びなおす');
 }
 
 /* ---------- 状態 ---------- */
@@ -281,23 +285,23 @@ function draw(){
   if(!G) return;
   var q=G.q[G.i];
   document.getElementById('hn').textContent=T('第 '+(G.i+1)+' / '+G.q.length+' 題','第 '+(G.i+1)+' / '+G.q.length+' 問');
-  document.getElementById('hs').textContent=T('答啱 '+G.ok,'正解 '+G.ok);
+  document.getElementById('hs').textContent=T('答對 '+G.ok,'正解 '+G.ok);
   document.getElementById('hb').style.width=Math.round(G.i/G.q.length*100)+'%';
   var card=document.getElementById('card'), opts=document.getElementById('opts');
   opts.className='opts'; opts.innerHTML='';
   var choices=[], correct;
 
   if(MODE==='soku'){
-    card.innerHTML='<div class="ask">'+T('呢個詞有冇「っ」？','この熟語に「っ」は入る？')+'</div>'+
+    card.innerHTML='<div class="ask">'+T('這個詞語有「っ」嗎？','この熟語に「っ」は入る？')+'</div>'+
       '<div class="word">'+q.w+'</div>'+
       '<div class="jy">'+q.base+'</div>';
-    var yes=T('有「っ」','っが入る'), no=T('冇「っ」','入らない');
+    var yes=T('有「っ」','っが入る'), no=T('沒有「っ」','入らない');
     choices=[yes,no]; correct=q.q?yes:no;
     opts.className='opts two';
   }else if(MODE==='on'){
-    card.innerHTML='<div class="ask">'+T('日文個音讀係？','日本語の音読みは？')+'</div>'+
+    card.innerHTML='<div class="ask">'+T('日語音讀是什麼？','日本語の音読みは？')+'</div>'+
       '<div class="ch">'+q.c+'</div><div class="jy">'+q.jyut+'</div>'+
-      (q.jp?'<div class="jpk">'+T('日本寫法：','日本の字体：')+q.jp+'</div>':'');
+      (q.jp?'<div class="jpk">'+T('日本字形：','日本の字体：')+q.jp+'</div>':'');
     /* この字の正しい読みは複数ありうる（呉音・漢音）。
        出題は1つだけ見せ、誤答にはその字のどの読みも入れない。 */
     var valid=readingsOf(q);
@@ -313,7 +317,7 @@ function draw(){
     var show=valid[Math.floor(Math.random()*valid.length)];
     choices=shuffle([show].concat(others)); correct=show;
   }else{
-    card.innerHTML='<div class="ask">'+T('個尾會變成？','末尾はどれになる？')+'</div>'+
+    card.innerHTML='<div class="ask">'+T('本練習中的對應類型是？','末尾はどれになる？')+'</div>'+
       '<div class="ch">'+q.c+'</div><div class="jy">'+q.jyut+'</div>';
     var right=CODAS[q.coda].end;
     var wrong=shuffle(ENDS.filter(function(e){return e!==right;})).slice(0,3);
@@ -356,19 +360,19 @@ function pick(ch,correct,btn){
       body+='<div class="line">'+q.ons.map(function(o){
         return '<b>'+o.r+'</b>（'+o.k+'）'+(o.w?' '+o.w:'');
       }).join('<br>')+'</div>'+
-      '<div class="note">'+T('呉音・漢音の両方が正しい。どちらを選んでも正解。',
+      '<div class="note">'+T('此字列出的多個讀音均為正確答案，依詞語使用。',
                              '呉音・漢音の両方が正しく、どちらを選んでも正解です。')+'</div>';
     }else{
       body+='<div class="line">'+T('例：','例：')+'<b>'+q.w+'</b>（'+q.wr+'）</div>';
     }
-    body+=(q.jp?'<div class="line">'+T('日本寫法：','日本の字体：')+'<b>'+q.jp+'</b></div>':'');
+    body+=(q.jp?'<div class="line">'+T('日本字形：','日本の字体：')+'<b>'+q.jp+'</b></div>':'');
     if(q.note) body+='<div class="note">'+q.note+'</div>';
   }
   f.innerHTML='<div class="h '+(good?'o':'x')+'">'+h+'</div>'+body;
   f.className='fb show';
-  document.getElementById('hs').textContent=T('答啱 '+G.ok,'正解 '+G.ok);
+  document.getElementById('hs').textContent=T('答對 '+G.ok,'正解 '+G.ok);
   var n=document.getElementById('next');
-  n.textContent=(G.i>=G.q.length-1)?T('睇結果','結果を見る'):T('下一題 ›','つぎへ ›');
+  n.textContent=(G.i>=G.q.length-1)?T('查看結果','結果を見る'):T('下一題 ›','つぎへ ›');
   n.className='next show';
 }
 document.getElementById('next').onclick=function(){
@@ -381,23 +385,23 @@ function finish(){
   var pct=Math.round(G.ok/G.q.length*100);
   document.getElementById('rb').textContent=G.ok+' / '+G.q.length;
   document.getElementById('rm').textContent = pct>=80
-    ? T('好叻！你已經捉到個規律。','よくできました。規則をつかめています。')
-    : (pct>=50 ? T('唔錯，再練多兩次就穩陣。','いい調子です。もう少し練習すれば安定します。')
-               : T('返去睇下解說頁，再嚟過。','解説ページを見てから、もう一度どうぞ。'));
+    ? T('做得很好。繼續留意例外。','よくできました。規則をつかめています。')
+    : (pct>=50 ? T('不錯，可以再練習。','いい調子です。もう少し練習すれば安定します。')
+               : T('可以先複習解說頁，再試一次。','解説ページを見てから、もう一度どうぞ。'));
   var w=document.getElementById('rw');
   if(G.miss.length && MODE!=='soku'){
     var by={};
     G.miss.forEach(function(m){ by[m.coda]=(by[m.coda]||0)+1; });
     var worst=Object.keys(by).sort(function(a,b){return by[b]-by[a];});
-    w.innerHTML='<b>'+T('要留意：','注意したいところ：')+'</b><br>'+
+    w.innerHTML='<b>'+T('需要注意：','注意したいところ：')+'</b><br>'+
       worst.map(function(c){
         return '<span class="coda c-'+CODAS[c].color+'">'+CODAS[c].label+'</span> → '+CODAS[c].jp+
-          '　'+T('錯咗 ','間違い ')+by[c]+T(' 次','回');
+          '　'+T('錯誤 ','間違い ')+by[c]+T(' 次','回');
       }).join('<br>')+'<br><br>'+
-      T('間違えた字：','間違えた字：')+G.miss.map(function(m){return m.c;}).join('・');
+      T('答錯的字：','間違えた字：')+G.miss.map(function(m){return m.c;}).join('・');
     w.classList.remove('hidden');
   }else if(G.miss.length){
-    w.innerHTML='<b>'+T('要留意：','注意したいところ：')+'</b><br>'+
+    w.innerHTML='<b>'+T('需要注意：','注意したいところ：')+'</b><br>'+
       G.miss.map(function(m){return m.w+'（'+m.r+'）';}).join('<br>');
     w.classList.remove('hidden');
   }else{
@@ -411,7 +415,7 @@ function finish(){
     document.querySelector('.wrap').innerHTML='<p style="margin-top:40px">データ（onyomi_data.js）が読みこめません。同じ場所に置いてください。</p>';
     return;
   }
-  var l='zh'; try{l=localStorage.getItem(LS)||'zh';}catch(e){}
+  var l='zh'; try{l=localStorage.getItem(LS)||localStorage.getItem('nnh_zh_start_lang')||'zh';}catch(e){} if(!['zh','zhs','ja'].includes(l))l='zh';
   setLang(l); show('menu');
 })();
 </script>

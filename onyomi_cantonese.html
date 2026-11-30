@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>用廣東話讀日文音讀｜日本語の部屋</title>
+<title>粵音與日語音讀｜日本語の部屋</title>
 <link rel="canonical" href="https://msjpgames.github.io/jlpt-practice/onyomi_cantonese.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="日本語の部屋 ・ Nihongo no Heya">
 <meta property="og:locale" content="zh_HK">
 <meta property="og:url" content="https://msjpgames.github.io/jlpt-practice/onyomi_cantonese.html">
-<meta property="og:title" content="用廣東話讀日文音讀">
-<meta property="og:description" content="廣東話保留咗入聲。睇個粵音就估到日文個音讀係「っ」、「ん」定係長音。學 hok6 → がく、三 saam1 → さん、東 dung1 → とう。">
+<meta property="og:title" content="粵音與日語音讀">
+<meta property="og:description" content="比較廣東話韻尾與日語漢字音，並學習音讀與促音。">
 <meta property="og:image" content="https://msjpgames.github.io/jlpt-practice/og_onyomi.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -18,7 +18,7 @@
 <meta name="twitter:title" content="用廣東話讀日文音讀">
 <meta name="twitter:description" content="廣東話保留咗入聲。睇個粵音就估到日文個音讀係「っ」、「ん」定係長音。學 hok6 → がく、三 saam1 → さん、東 dung1 → とう。">
 <meta name="twitter:image" content="https://msjpgames.github.io/jlpt-practice/og_onyomi.png">
-<meta name="description" content="廣東話保留了入聲，所以睇住粵音就估到日文嘅音讀。學=hok6→がく、三=saam1→さん、東=dung1→とう。普通話做唔到，廣東話做得到。">
+<meta name="description" content="比較廣東話韻尾與日語漢字音，並學習音讀與促音。">
 <style>
   :root{
     --bg:#F7F5F0; --surface:#FFFFFF; --ink:#1C1C1C; --muted:#5C5750; --hint:#9E9890;
@@ -156,9 +156,11 @@
   footer{margin-top:56px;padding-top:22px;border-top:1px solid var(--line);
     font-size:12.5px;color:var(--hint);line-height:1.8;}
   footer a{color:var(--teal);}
-  .ja,.zh{display:none;}
+  .ja,.zh,.zhs{display:none;}
   body.lang-zh .zh{display:revert;}
   body.lang-ja .ja{display:revert;}
+  body.lang-zhs .zhs{display:revert;}
+  @media(max-width:500px){.langbar-in{flex-wrap:wrap}}
   @media (prefers-reduced-motion:reduce){*{transition:none!important;}}
 </style>
 </head>
@@ -166,10 +168,11 @@
 
 <div class="langbar"><div class="langbar-in">
   <button class="lb on" id="bZh" type="button">繁體中文</button>
+  <button class="lb" id="bZhs" type="button">简体中文</button>
   <button class="lb" id="bJa" type="button">日本語</button>
   <span class="navs">
-    <a class="home" href="lang.html?code=yue">‹ <span class="zh">廣東話</span><span class="ja">広東語</span></a>
-    <a class="home" href="index.html">🏠 <span class="zh">首頁</span><span class="ja">トップ</span></a>
+    <a class="home" href="lang.html?code=yue">‹ <span class="zh">廣東話</span><span class="zhs">广东话</span><span class="ja">広東語</span></a>
+    <a class="home" href="index.html">🏠 <span class="zh">首頁</span><span class="zhs">首页</span><span class="ja">トップ</span></a>
   </span>
 </div></div>
 
@@ -177,59 +180,59 @@
 
 <header>
   <div class="kicker">粵語 × 日語 · 音讀</div>
-  <h1><span class="zh">用廣東話讀日文音讀</span><span class="ja">広東語で日本語の音読みを読む</span></h1>
+  <h1><span class="zh">從廣東話認識日語音讀</span><span class="zhs">从广东话认识日语音读</span><span class="ja">広東語で日本語の音読みを読む</span></h1>
   <p class="sub">
-    <span class="zh">廣東話保留咗入聲。所以你一睇個粵音，就估到日文個音讀係「っ」、「ん」定係長音。呢樣嘢，講普通話嘅人做唔到。</span>
-    <span class="ja">広東語には入声が残っています。だから広東語の音を見れば、日本語の音読みが「っ」になるか「ん」になるか長音になるかが予測できます。これは普通話の話者にはできません。</span>
+    <span class="zh">廣東話保留了一些歷史韻尾，可為理解部分日語漢字音提供線索。這些對應並非沒有例外。</span><span class="zhs">广东话保留了一些历史韵尾，可为理解部分日语汉字音提供线索。这些对应并非没有例外。</span>
+    <span class="ja">広東語の韻尾は、一部の日本語の漢字音を理解する手がかりになります。ただし例外があります。</span>
   </p>
 </header>
 
 <p class="lead">
-  <span class="zh">好多人學日文漢字，都係一個一個死記。但係如果你識廣東話，其實你已經有一套現成嘅工具，只係冇人話過你知。</span>
-  <span class="ja">日本語の漢字を、一つずつ丸暗記している人は多いと思います。でも広東語ができるなら、すでに道具は手元にあります。誰も教えてくれなかっただけです。</span>
+  <span class="zh">日語音讀、廣東話和其他漢語變體都有各自的音變歷史。比較時應同時查閱例詞和讀音。</span><span class="zhs">日语音读、广东话和其他汉语变体都有各自的音变历史。比较时应同时查阅例词和读音。</span>
+  <span class="ja">広東語や日本語の漢字音はそれぞれの歴史的な変化を経ています。例語とともに確認しましょう。</span>
 </p>
 
 <div class="callout">
-  <span class="zh"><b>一句講晒：</b>廣東話字尾係 -p / -t / -k，日文就會出現「っ」；係 -m / -n，就係「ん」；係 -ng，就係長音。</span>
-  <span class="ja"><b>要点：</b>広東語の語末が -p / -t / -k なら日本語では「っ」が出る。-m / -n なら「ん」。-ng なら長音になります。</span>
+  <span class="zh"><b>概覽：</b>部分粵音的韻尾 -p、-t、-k、-m、-n、-ng 與日語音讀存在對應傾向；促音要在具體詞語中確認。</span><span class="zhs"><b>概览：</b>部分粤音的韵尾 -p、-t、-k、-m、-n、-ng 与日语音读存在对应倾向；促音要在具体词语中确认。</span>
+  <span class="ja"><b>概観：</b>粤音の韻尾 -p・-t・-k・-m・-n・-ng と日本語の漢字音には対応する傾向があります。促音は具体的な熟語ごとに確認します。</span>
 </div>
 
-<h2><span class="zh">點解廣東話有著數</span><span class="ja">なぜ広東語が有利なのか</span></h2>
+<h2><span class="zh">為什麼比較廣東話？</span><span class="zhs">为什么比较广东话？</span><span class="ja">広東語と比較する理由</span></h2>
 
 <p>
-  <span class="zh">日文嘅音讀，係一千幾年前由中國傳入日本嘅。當時嘅中文有「入聲」──即係字尾收 -p、-t、-k，好似「學」hok6 個 k 音咁，喉嚨會停一停。</span>
-  <span class="ja">日本語の音読みは、千数百年前に中国から日本に入った音です。当時の中国語には入声がありました。語末が -p、-t、-k で終わる音、つまり「學」hok6 の k のように、喉が一度止まる音です。</span>
+  <span class="zh">日語的漢字音在不同時期傳入。廣東話保留了部分古代入聲韻尾，例如「學 hok6」中的 -k。</span><span class="zhs">日语的汉字音在不同时期传入。广东话保留了部分古代入声韵尾，例如「學 hok6」中的 -k。</span>
+  <span class="ja">日本語の漢字音はさまざまな時期に伝わりました。広東語には「學 hok6」の -k のように入声韻尾の一部が残っています。</span>
 </p>
 <p>
-  <span class="zh">普通話後來冇晒呢啲收音，所以「學 xué」聽落係開放音，乜線索都冇。但係廣東話原封不動保留咗，所以你講「學」嘅時候，個 -k 仲喺度。</span>
-  <span class="ja">普通話ではこの韻尾が消えました。だから「學 xué」からは何の手がかりも得られません。広東語はそのまま保っているので、「學」と言うとき -k がまだ残っています。</span>
+  <span class="zh">普通話和廣東話經歷了不同的音變。現代讀音都能提供比較線索，但對應方式不同。</span><span class="zhs">普通话和广东话经历了不同的音变。现代读音都能提供比较线索，但对应方式不同。</span>
+  <span class="ja">普通話と広東語はそれぞれ異なる音変化を経ています。どちらにも比較の手がかりがあります。</span>
 </p>
 <p>
-  <span class="zh"><strong>而日文嘅促音「っ」，正正就係嗰個停頓。</strong>你唔使學點樣發「がっこう」個「っ」──你講「學」嘅時候，一直都喺度發緊。</span>
-  <span class="ja"><strong>そして日本語の促音「っ」は、まさにその止まりです。</strong>「がっこう」の「っ」を新しく覚える必要はありません。「學」と言うたびに、ずっと発音しています。</span>
+  <span class="zh">日語「っ」和廣東話入聲的閉塞可作比較，但位置與音值並不完全相同。</span><span class="zhs">日语「っ」和广东话入声的闭塞可作比较，但位置与音值并不完全相同。</span>
+  <span class="ja">促音「っ」と入声の閉鎖には比較できる点がありますが、位置や音の性質が完全に同じではありません。</span>
 </p>
 
 <div class="vs">
   <div class="vs-c">
-    <h4><span class="zh">講普通話嘅人睇到</span><span class="ja">普通話話者に見えるもの</span></h4>
+    <h4><span class="zh">普通話讀音</span><span class="zhs">普通话读音</span><span class="ja">普通話の音</span></h4>
     <div class="big">學 xué　三 sān　東 dōng</div>
-    <div class="note"><span class="zh">三個字尾都唔同，但係同日文冇明顯關係。要逐個記。</span><span class="ja">語末はそれぞれ違うが、日本語との対応が見えない。一つずつ覚えるしかない。</span></div>
+    <div class="note"><span class="zh">普通話讀音也有可供比較的規律，並非沒有線索。</span><span class="zhs">普通话读音也有可供比较的规律，并非没有线索。</span><span class="ja">普通話の音にも比較できる規則性があります。</span></div>
   </div>
   <div class="vs-c">
-    <h4><span class="zh">講廣東話嘅人睇到</span><span class="ja">広東語話者に見えるもの</span></h4>
+    <h4><span class="zh">廣東話讀音</span><span class="zhs">广东话读音</span><span class="ja">広東語の音</span></h4>
     <div class="big">學 ho<span class="coda c-k">k</span>　三 saa<span class="coda c-m">m</span>　東 du<span class="coda c-ng">ng</span></div>
-    <div class="note"><span class="zh">-k → がく（がっこう）／-m → さん／-ng → とう。三個都估得到。</span><span class="ja">-k → がく（がっこう）／-m → さん／-ng → とう。三つとも予測できる。</span></div>
+    <div class="note"><span class="zh">例如 hok6 與「がく」、saam1 與「さん」可作比較；實際讀音須依字詞確認。</span><span class="zhs">例如 hok6 与「がく」、saam1 与「さん」可作比较；实际读音须依字词确认。</span><span class="ja">例えば hok6 と「がく」、saam1 と「さん」を比べられます。実際の読みは字や語ごとに確認します。</span></div>
   </div>
 </div>
 
-<h2><span class="zh">六個韻尾，六條規則</span><span class="ja">六つの韻尾、六つの規則</span></h2>
+<h2><span class="zh">六種韻尾的對應傾向</span><span class="zhs">六种韵尾的对应倾向</span><span class="ja">六つの韻尾と対応する傾向</span></h2>
 
 <div class="maintable">
 
   <div class="row r-k">
     <div class="row-h"><span class="big">-k</span><span class="to">→ く・き</span></div>
     <div class="row-b">
-      <div class="rule"><span class="zh">收 -k → 日文「く」或「き」</span><span class="ja">-k で終わる → 日本語は「く」か「き」</span></div>
+      <div class="rule"><span class="zh">-k 常對應「く」或「き」</span><span class="zhs">-k 常对应「く」或「き」</span><span class="ja">-k は「く・き」に対応することが多い</span></div>
       <div class="ex">
         <span class="ex-i"><b>學</b><span class="jy">hok6</span><span class="ar">→</span><span class="on">がく</span></span>
         <span class="ex-i"><b>國</b><span class="jy">gwok3</span><span class="ar">→</span><span class="on">こく</span></span>
@@ -246,7 +249,7 @@
   <div class="row r-t">
     <div class="row-h"><span class="big">-t</span><span class="to">→ つ・ち</span></div>
     <div class="row-b">
-      <div class="rule"><span class="zh">收 -t → 日文「つ」或「ち」</span><span class="ja">-t で終わる → 日本語は「つ」か「ち」</span></div>
+      <div class="rule"><span class="zh">-t 常對應「つ」或「ち」</span><span class="zhs">-t 常对应「つ」或「ち」</span><span class="ja">-t は「つ・ち」に対応することが多い</span></div>
       <div class="ex">
         <span class="ex-i"><b>一</b><span class="jy">jat1</span><span class="ar">→</span><span class="on">いち</span></span>
         <span class="ex-i"><b>日</b><span class="jy">jat6</span><span class="ar">→</span><span class="on">にち</span></span>
@@ -263,7 +266,7 @@
   <div class="row r-p">
     <div class="row-h"><span class="big">-p</span><span class="to">→ う</span></div>
     <div class="row-b">
-      <div class="rule"><span class="zh">收 -p → 日文「う」（以前係「ふ」）</span><span class="ja">-p で終わる → 日本語は「う」（古くは「ふ」）</span></div>
+      <div class="rule"><span class="zh">-p 有時對應「う」（歷史上為「ふ」）</span><span class="zhs">-p 有时对应「う」（历史上为「ふ」）</span><span class="ja">-p は「う」（歴史的には「ふ」）に対応することがある</span></div>
       <div class="ex">
         <span class="ex-i"><b>十</b><span class="jy">sap6</span><span class="ar">→</span><span class="on">じゅう</span></span>
         <span class="ex-i"><b>急</b><span class="jy">gap1</span><span class="ar">→</span><span class="on">きゅう</span></span>
@@ -280,7 +283,7 @@
   <div class="row r-m">
     <div class="row-h"><span class="big">-m</span><span class="to">→ ん</span></div>
     <div class="row-b">
-      <div class="rule"><span class="zh">收 -m → 日文「ん」</span><span class="ja">-m で終わる → 日本語は「ん」</span></div>
+      <div class="rule"><span class="zh">-m 常對應「ん」</span><span class="zhs">-m 常对应「ん」</span><span class="ja">-m は「ん」に対応することが多い</span></div>
       <div class="ex">
         <span class="ex-i"><b>三</b><span class="jy">saam1</span><span class="ar">→</span><span class="on">さん</span></span>
         <span class="ex-i"><b>心</b><span class="jy">sam1</span><span class="ar">→</span><span class="on">しん</span></span>
@@ -296,7 +299,7 @@
   <div class="row r-m">
     <div class="row-h"><span class="big">-n</span><span class="to">→ ん</span></div>
     <div class="row-b">
-      <div class="rule"><span class="zh">收 -n → 日文都係「ん」</span><span class="ja">-n で終わる → こちらも「ん」</span></div>
+      <div class="rule"><span class="zh">-n 常對應「ん」</span><span class="zhs">-n 常对应「ん」</span><span class="ja">-n は「ん」に対応することが多い</span></div>
       <div class="ex">
         <span class="ex-i"><b>山</b><span class="jy">saan1</span><span class="ar">→</span><span class="on">さん</span></span>
         <span class="ex-i"><b>新</b><span class="jy">san1</span><span class="ar">→</span><span class="on">しん</span></span>
@@ -312,7 +315,7 @@
   <div class="row r-ng">
     <div class="row-h"><span class="big">-ng</span><span class="to">→ 長音</span></div>
     <div class="row-b">
-      <div class="rule"><span class="zh">收 -ng → 日文係長音（ー・う・い），唔係「ん」</span><span class="ja">-ng で終わる → 長音（ー・う・い）。「ん」ではありません</span></div>
+      <div class="rule"><span class="zh">-ng 可對應長母音等形式</span><span class="zhs">-ng 可对应长元音等形式</span><span class="ja">-ng は長母音などに対応することがある</span></div>
       <div class="ex">
         <span class="ex-i"><b>東</b><span class="jy">dung1</span><span class="ar">→</span><span class="on">とう</span></span>
         <span class="ex-i"><b>中</b><span class="jy">zung1</span><span class="ar">→</span><span class="on">ちゅう</span></span>
@@ -329,86 +332,84 @@
 </div>
 
 <div class="callout">
-  <span class="zh"><b>最緊要嘅一條：</b>-m / -n 係「ん」，-ng 係<b>長音</b>。好多學生成日搞錯「東京」讀「とんきょん」定「とうきょう」──其實 <b>東 dung1</b> 同 <b>京 ging1</b> 都係 -ng，所以兩個都係長音：<b>とうきょう</b>。</span>
-  <span class="ja"><b>最重要な一点：</b>-m / -n は「ん」、-ng は<b>長音</b>です。「東京」を「とんきょん」としてしまう間違いが多いですが、<b>東 dung1</b> も <b>京 ging1</b> も -ng なので、どちらも長音になり <b>とうきょう</b> です。</span>
+  <span class="zh"><b>例子：</b>「東 dung1」與「京 ging1」在「東京（とうきょう）」中對應長母音。這只是部分傾向，須查閱實際詞語。</span><span class="zhs"><b>例子：</b>「東 dung1」与「京 ging1」在「東京（とうきょう）」中对应长元音。这只是部分倾向，须查阅实际词语。</span>
+  <span class="ja"><b>例：</b>「東 dung1」「京 ging1」は「東京（とうきょう）」で長母音に対応します。これは一部の傾向で、語ごとの確認が必要です。</span>
 </div>
 
-<h2><span class="zh">點樣估到「っ」</span><span class="ja">「っ」をどう予測するか</span></h2>
+<h2><span class="zh">詞語中的促音</span><span class="zhs">词语中的促音</span><span class="ja">熟語の中の促音</span></h2>
 
 <p>
-  <span class="zh">收 -p / -t / -k 嘅字，如果後面接住嘅字係清音（か・さ・た・は行），個尾音就會變成「っ」。</span>
-  <span class="ja">-p / -t / -k で終わる字のうしろに、清音（か・さ・た・は行）が来ると、その末尾が「っ」に変わります。</span>
+  <span class="zh">部分漢字音在複合詞中遇到後續音時會產生「っ」，但是否發生取決於字詞和讀音。</span><span class="zhs">部分汉字音在复合词中遇到后续音时会产生「っ」，但是否发生取决于字词和读音。</span>
+  <span class="ja">一部の漢字音は、後続音により熟語の中で「っ」になります。ただし、実際の読みは語ごとに異なります。</span>
 </p>
 
 <table class="plain">
   <thead><tr>
-    <th><span class="zh">粵音</span><span class="ja">広東語</span></th>
-    <th><span class="zh">單獨讀</span><span class="ja">単独</span></th>
-    <th><span class="zh">組詞</span><span class="ja">熟語</span></th>
-    <th><span class="zh">點解</span><span class="ja">理由</span></th>
+    <th><span class="zh">粵音</span><span class="zhs">粤音</span><span class="ja">広東語</span></th>
+    <th><span class="zh">基本讀音</span><span class="zhs">基本读音</span><span class="ja">単独</span></th>
+    <th><span class="zh">複合詞</span><span class="zhs">复合词</span><span class="ja">熟語</span></th>
+    <th><span class="zh">說明</span><span class="zhs">说明</span><span class="ja">理由</span></th>
   </tr></thead>
   <tbody>
-    <tr><td>學 ho<b>k</b> + 校</td><td>がく</td><td class="j">が<b>っ</b>こう</td><td><span class="zh">-k 撞 か行</span><span class="ja">-k ＋ か行</span></td></tr>
-    <tr><td>國 gwo<b>k</b> + 家</td><td>こく</td><td class="j">こ<b>っ</b>か</td><td><span class="zh">-k 撞 か行</span><span class="ja">-k ＋ か行</span></td></tr>
-    <tr><td>一 ja<b>t</b> + 本</td><td>いち</td><td class="j">い<b>っ</b>ぽん</td><td><span class="zh">-t 撞 は行 → ぱ行</span><span class="ja">-t ＋ は行 → ぱ行</span></td></tr>
-    <tr><td>發 faa<b>t</b> + 表</td><td>はつ</td><td class="j">は<b>っ</b>ぴょう</td><td><span class="zh">-t 撞 は行 → ぱ行</span><span class="ja">-t ＋ は行 → ぱ行</span></td></tr>
-    <tr><td>出 ceo<b>t</b> + 發</td><td>しゅつ</td><td class="j">しゅ<b>っ</b>ぱつ</td><td><span class="zh">-t 撞 は行</span><span class="ja">-t ＋ は行</span></td></tr>
-    <tr><td>十 sa<b>p</b> + 分</td><td>じゅう</td><td class="j">じゅ<b>っ</b>ぷん</td><td><span class="zh">-p 撞 は行 → ぱ行</span><span class="ja">-p ＋ は行 → ぱ行</span></td></tr>
-    <tr><td>雜 zaa<b>p</b> + 誌</td><td>ざつ</td><td class="j">ざ<b>っ</b>し</td><td><span class="zh">-p 撞 さ行</span><span class="ja">-p ＋ さ行</span></td></tr>
+    <tr><td>學 ho<b>k</b> + 校</td><td>がく</td><td class="j">が<b>っ</b>こう</td><td><span class="zh">-k 後接か行</span><span class="zhs">-k 后接か行</span><span class="ja">-k ＋ か行</span></td></tr>
+    <tr><td>國 gwo<b>k</b> + 家</td><td>こく</td><td class="j">こ<b>っ</b>か</td><td><span class="zh">-k 後接か行</span><span class="zhs">-k 后接か行</span><span class="ja">-k ＋ か行</span></td></tr>
+    <tr><td>一 ja<b>t</b> + 本</td><td>いち</td><td class="j">い<b>っ</b>ぽん</td><td><span class="zh">-t 後接は行 → ぱ行</span><span class="zhs">-t 后接は行 → ぱ行</span><span class="ja">-t ＋ は行 → ぱ行</span></td></tr>
+    <tr><td>發 faa<b>t</b> + 表</td><td>はつ</td><td class="j">は<b>っ</b>ぴょう</td><td><span class="zh">-t 後接は行 → ぱ行</span><span class="zhs">-t 后接は行 → ぱ行</span><span class="ja">-t ＋ は行 → ぱ行</span></td></tr>
+    <tr><td>出 ceo<b>t</b> + 發</td><td>しゅつ</td><td class="j">しゅ<b>っ</b>ぱつ</td><td><span class="zh">-t 後接は行</span><span class="zhs">-t 后接は行</span><span class="ja">-t ＋ は行</span></td></tr>
+    <tr><td>十 sa<b>p</b> + 分</td><td>じゅう</td><td class="j">じゅ<b>っ</b>ぷん</td><td><span class="zh">-p 後接は行 → ぱ行</span><span class="zhs">-p 后接は行 → ぱ行</span><span class="ja">-p ＋ は行 → ぱ行</span></td></tr>
+    <tr><td>雜 zaa<b>p</b> + 誌</td><td>ざつ</td><td class="j">ざ<b>っ</b>し</td><td><span class="zh">-p 後接さ行</span><span class="zhs">-p 后接さ行</span><span class="ja">-p ＋ さ行</span></td></tr>
   </tbody>
 </table>
 
 <p>
-  <span class="zh">相反，如果後面接住嘅係濁音（が・ざ・だ・ば行）或者鼻音（な・ま行），就<strong>唔會</strong>變「っ」。</span>
-  <span class="ja">逆に、うしろが濁音（が・ざ・だ・ば行）や鼻音（な・ま行）なら、<strong>「っ」になりません</strong>。</span>
+  <span class="zh">後續音不同時有些詞語不出現促音；請按具體詞語確認，不能作絕對判斷。</span><span class="zhs">后续音不同时有些词语不出现促音；请按具体词语确认，不能作绝对判断。</span>
+  <span class="ja">後続音によって促音が現れない例もあります。絶対的な規則とはせず、熟語ごとに確認しましょう。</span>
 </p>
 
 <div class="vs">
   <div class="vs-c">
-    <h4><span class="zh">會變「っ」</span><span class="ja">「っ」になる</span></h4>
+    <h4><span class="zh">有促音的例子</span><span class="zhs">有促音的例子</span><span class="ja">促音がある例</span></h4>
     <div class="big">學校 が<b>っ</b>こう<br>一杯 い<b>っ</b>ぱい</div>
-    <div class="note"><span class="zh">後面係 か・さ・た・は行</span><span class="ja">うしろが か・さ・た・は行</span></div>
+    <div class="note"><span class="zh">部分後續音可引起促音</span><span class="zhs">部分后续音可引起促音</span><span class="ja">後続音によって促音が出る例</span></div>
   </div>
   <div class="vs-c">
-    <h4><span class="zh">唔會變</span><span class="ja">「っ」にならない</span></h4>
+    <h4><span class="zh">沒有促音的例子</span><span class="zhs">没有促音的例子</span><span class="ja">促音がない例</span></h4>
     <div class="big">學生 が<b>く</b>せい<br>國民 こ<b>く</b>みん</div>
-    <div class="note"><span class="zh">「く」保持原狀（-k 主要係撞か行先變）</span><span class="ja">「く」のまま（-k は主にか行の前で変わる）</span></div>
+    <div class="note"><span class="zh">這個例詞保留「く」。</span><span class="zhs">这个例词保留「く」。</span><span class="ja">この例では「く」のまま</span></div>
   </div>
 </div>
 
-<h2><span class="zh">一個字，兩個音 — 吳音同漢音</span><span class="ja">一つの字に二つの音 — 呉音と漢音</span></h2>
+<h2><span class="zh">一個字，多種音讀 — 吳音與漢音</span><span class="zhs">一个字，多种音读 — 吴音与汉音</span><span class="ja">一つの字に二つの音 — 呉音と漢音</span></h2>
 <p>
-  <span class="zh">好多字唔止一個音讀。因為漢字係<strong>分幾次</strong>傳入日本嘅，每次帶入嚟嘅音都唔同。</span>
+  <span class="zh">漢字音在不同時期傳入，因此一個漢字可能有多種音讀。</span><span class="zhs">汉字音在不同时期传入，因此一个汉字可能有多种音读。</span>
   <span class="ja">多くの字は音読みを一つしか持っていません…というのは誤りで、複数持つ字がたくさんあります。漢字が<strong>何度かに分けて</strong>日本に入り、そのたびに違う音が入ったからです。</span>
 </p>
 <div class="wave">
   <div class="wv g">
-    <div class="t"><span class="zh">吳音（ごおん）</span><span class="ja">呉音</span></div>
-    <div class="s"><span class="zh">早期・經朝鮮半島傳入</span><span class="ja">早い時期・朝鮮半島経由</span></div>
-    <div class="d"><span class="zh">佛教詞語、日常詞多用。<br><b>明日 みょうにち</b>／<b>一生 いっしょう</b>／<b>行事 ぎょうじ</b></span>
+    <div class="t"><span class="zh">吳音（ごおん）</span><span class="zhs">吴音（ごおん）</span><span class="ja">呉音</span></div>
+    <div class="s"><span class="zh">較早傳入的漢字音層</span><span class="zhs">较早传入的汉字音层</span><span class="ja">比較的早く伝わった漢字音の層</span></div>
+    <div class="d"><span class="zh">常見於佛教和部分日常詞彙。<br><b>明日 みょうにち</b>／<b>一生 いっしょう</b>／<b>行事 ぎょうじ</b></span><span class="zhs">常见于佛教和部分日常词汇。<br><b>明日 みょうにち</b>／<b>一生 いっしょう</b>／<b>行事 ぎょうじ</b></span>
       <span class="ja">仏教語や日常語に多い。<br><b>明日 みょうにち</b>／<b>一生 いっしょう</b>／<b>行事 ぎょうじ</b></span></div>
   </div>
   <div class="wv k">
-    <div class="t"><span class="zh">漢音（かんおん）</span><span class="ja">漢音</span></div>
-    <div class="s"><span class="zh">後期・唐代長安嘅音</span><span class="ja">遅い時期・唐の長安の音</span></div>
-    <div class="d"><span class="zh">學術・漢文詞語多用。<br><b>説明 せつめい</b>／<b>学生 がくせい</b>／<b>銀行 ぎんこう</b></span>
+    <div class="t"><span class="zh">漢音（かんおん）</span><span class="zhs">汉音（かんおん）</span><span class="ja">漢音</span></div>
+    <div class="s"><span class="zh">與唐代長安音系有關的漢字音層</span><span class="zhs">与唐代长安音系有关的汉字音层</span><span class="ja">遅い時期・唐の長安の音</span></div>
+    <div class="d"><span class="zh">常見於部分學術及漢語詞彙。<br><b>説明 せつめい</b>／<b>学生 がくせい</b>／<b>銀行 ぎんこう</b></span><span class="zhs">常见于部分学术及汉语词汇。<br><b>説明 せつめい</b>／<b>学生 がくせい</b>／<b>銀行 ぎんこう</b></span>
       <span class="ja">学術語・漢語に多い。<br><b>説明 せつめい</b>／<b>学生 がくせい</b>／<b>銀行 ぎんこう</b></span></div>
   </div>
 </div>
 
 <div class="callout">
-  <span class="zh"><b>對你嚟講最有用嘅一點：</b>收 <span class="coda c-ng">-ng</span> 嘅字，<b>吳音多數收「う」（よう・おう），漢音多數收「い」（えい）</b>。<br>
-    所以「明」<b>みょう</b>（吳）同 <b>めい</b>（漢）<b>兩個都啱</b>。唔係其中一個先啱。</span>
-  <span class="ja"><b>ここが要点です：</b><span class="coda c-ng">-ng</span> で終わる字は、<b>呉音が「う」（よう・おう）、漢音が「い」（えい）</b>になることが多い。<br>
-    だから「明」は <b>みょう</b>（呉）も <b>めい</b>（漢）も<b>どちらも正しい</b>。</span>
+  <span class="zh"><b>例子：</b>部分粵音 -ng 的字，吳音和漢音呈現不同的長母音。例如「明」可讀「みょう」或「めい」，使用哪一個取決於詞語。</span><span class="zhs"><b>例子：</b>部分粤音 -ng 的字，吴音和汉音呈现不同的长元音。例如「明」可读「みょう」或「めい」，使用哪一个取决于词语。</span>
+  <span class="ja"><b>例：</b>粤音の -ng に対応する呉音・漢音で長母音が異なる字があります。「明」の「みょう」「めい」は語によって使い分けます。</span>
 </div>
 
 <table class="plain">
   <thead><tr>
-    <th><span class="zh">字</span><span class="ja">字</span></th>
-    <th><span class="zh">粵音</span><span class="ja">広東語</span></th>
-    <th style="color:#B5541F;"><span class="zh">吳音（う）</span><span class="ja">呉音（う）</span></th>
-    <th style="color:#2F5C8A;"><span class="zh">漢音（い）</span><span class="ja">漢音（い）</span></th>
+    <th><span class="zh">字</span><span class="zhs">字</span><span class="ja">字</span></th>
+    <th><span class="zh">粵音</span><span class="zhs">粤音</span><span class="ja">広東語</span></th>
+    <th style="color:#B5541F;"><span class="zh">吳音</span><span class="zhs">吴音</span><span class="ja">呉音</span></th>
+    <th style="color:#2F5C8A;"><span class="zh">漢音</span><span class="zhs">汉音</span><span class="ja">漢音</span></th>
   </tr></thead>
   <tbody>
     <tr><td class="j">明</td><td>ming4</td><td class="go">みょう<br><small>明日 みょうにち</small></td><td class="kan">めい<br><small>説明 せつめい</small></td></tr>
@@ -421,54 +422,50 @@
   </tbody>
 </table>
 <p>
-  <span class="zh">其他韻尾都有：<b>日</b> にち（吳）／じつ（漢）、<b>金</b> こん（吳）／きん（漢）、<b>文</b> ぶん（吳）／もん（漢）、<b>力</b> りき（吳）／りょく（漢）。</span>
+  <span class="zh">其他例子：<b>日</b> にち／じつ、<b>金</b> こん／きん、<b>文</b> ぶん／もん、<b>力</b> りき／りょく。</span><span class="zhs">其他例子：<b>日</b> にち／じつ、<b>金</b> こん／きん、<b>文</b> ぶん／もん、<b>力</b> りき／りょく。</span>
   <span class="ja">他の韻尾にもあります：<b>日</b> にち（呉）／じつ（漢）、<b>金</b> こん（呉）／きん（漢）、<b>文</b> ぶん（呉）／もん（漢）、<b>力</b> りき（呉）／りょく（漢）。</span>
 </p>
 <div class="callout warn">
-  <span class="zh"><b>點揀？</b>冇得揀——係<b>詞</b>決定用邊個音，唔係你決定。所以要連住成個詞去記：<br>
-    明日 <b>みょう</b>にち／説<b>めい</b>、一<b>しょう</b>／学<b>せい</b>。<br>
-    但係知道有兩套音，就唔會再覺得「點解呢個字又係咁讀」。</span>
-  <span class="ja"><b>どちらを使うか。</b>選べません。<b>語</b>によって決まっています。だから語ごと覚えます。<br>
-    明日 <b>みょう</b>にち／説<b>めい</b>、一<b>しょう</b>／学<b>せい</b>。<br>
-    ただ二系統あると知っていれば、「なぜこの字はこう読むのか」と迷わなくなります。</span>
+  <span class="zh"><b>如何選擇？</b>讀音依詞語而定，建議連同完整詞語一起記憶。例如「明日（みょうにち）」「説明（せつめい）」。</span><span class="zhs"><b>如何选择？</b>读音依词语而定，建议连同完整词语一起记忆。例如「明日（みょうにち）」「説明（せつめい）」。</span>
+  <span class="ja"><b>読み方は語ごとに確認します。</b>例えば「明日（みょうにち）」「説明（せつめい）」のように覚えます。</span>
 </div>
 
-<h2><span class="zh">例外</span><span class="ja">例外</span></h2>
+<h2><span class="zh">例外</span><span class="zhs">例外</span><span class="ja">例外</span></h2>
 
 <div class="callout warn">
-  <span class="zh"><b>-t 同 -k 幾乎百發百中，但 -p 有啲例外。</b>唔講埋出嚟就唔老實。</span>
-  <span class="ja"><b>-t と -k はほぼ確実に当たりますが、-p には例外があります。</b>隠さずに書いておきます。</span>
+  <span class="zh">韻尾對應不是絕對規則；以下是需要注意的例子。</span><span class="zhs">韵尾对应不是绝对规则；以下是需要注意的例子。</span>
+  <span class="ja">韻尾の対応は絶対的な規則ではありません。以下は注意が必要な例です。</span>
 </div>
 
 <table class="plain">
   <thead><tr>
-    <th><span class="zh">字</span><span class="ja">字</span></th>
-    <th><span class="zh">規則上</span><span class="ja">規則どおりなら</span></th>
-    <th><span class="zh">實際</span><span class="ja">実際</span></th>
-    <th><span class="zh">備註</span><span class="ja">備考</span></th>
+    <th><span class="zh">字</span><span class="zhs">字</span><span class="ja">字</span></th>
+    <th><span class="zh">常見傾向</span><span class="zhs">常见倾向</span><span class="ja">よくある傾向</span></th>
+    <th><span class="zh">實際讀音</span><span class="zhs">实际读音</span><span class="ja">実際</span></th>
+    <th><span class="zh">備註</span><span class="zhs">备注</span><span class="ja">備考</span></th>
   </tr></thead>
   <tbody>
     <tr><td>立 laap6</td><td>りゅう</td><td class="j">りつ</td>
-      <td><span class="zh">但「建立」讀 こん<b>りゅう</b>，舊音仲喺度</span><span class="ja">ただし「建立 こんりゅう」に古い音が残る</span></td></tr>
+      <td><span class="zh">「建立」讀作 こん<b>りゅう</b>。</span><span class="zhs">「建立」读作 こん<b>りゅう</b>。</span><span class="ja">ただし「建立 こんりゅう」に古い音が残る</span></td></tr>
     <tr><td>接 zip3</td><td>しょう</td><td class="j">せつ</td>
-      <td><span class="zh">慣用音</span><span class="ja">慣用音</span></td></tr>
+      <td><span class="zh">慣用音</span><span class="zhs">惯用音</span><span class="ja">慣用音</span></td></tr>
     <tr><td>雜 zaap6</td><td>ぞう</td><td class="j">ざつ</td>
-      <td><span class="zh">兩個都有：雜木林 <b>ぞう</b>きばやし</span><span class="ja">両方ある：雑木林 ぞうきばやし</span></td></tr>
+      <td><span class="zh">例如「雑木林（ぞうきばやし）」。</span><span class="zhs">例如「雑木林（ぞうきばやし）」。</span><span class="ja">両方ある：雑木林 ぞうきばやし</span></td></tr>
     <tr><td>法 faat3</td><td>—</td><td class="j">ほう</td>
-      <td><span class="zh">呢個係粵語變咗（本來收 -p）</span><span class="ja">これは広東語側が変化（本来 -p）</span></td></tr>
+      <td><span class="zh">不同語言的讀音在歷史上各自變化。</span><span class="zhs">不同语言的读音在历史上各自变化。</span><span class="ja">言語ごとに歴史的な音変化があります。</span></td></tr>
   </tbody>
 </table>
 
 <p>
-  <span class="zh">另外，日本漢字有啲同繁體字唔同形，要留意：<strong>學→学、國→国、發→発、實→実、萬→万、點→点、廣→広、藝→芸</strong>。意思一樣，寫法唔同。</span>
-  <span class="ja">また、日本の漢字は繁体字と形が違うものがあります：<strong>學→学、國→国、發→発、實→実、萬→万、點→点、廣→広、藝→芸</strong>。意味は同じで字体が違うだけです。</span>
+  <span class="zh">日本字形與繁體字有時不同：<strong>學→学、國→国、發→発、實→実、萬→万、點→点、廣→広、藝→芸</strong>。</span><span class="zhs">日本字形与繁体字有时不同：<strong>學→学、國→国、發→発、實→実、萬→万、點→点、廣→広、藝→芸</strong>。</span>
+  <span class="ja">日本の漢字には繁体字と字形の異なるものがあります：<strong>學→学、國→国、發→発、實→実、萬→万、點→点、廣→広、藝→芸</strong>。</span>
 </p>
 
-<h2><span class="zh">試吓</span><span class="ja">試してみる</span></h2>
+<h2><span class="zh">練習</span><span class="zhs">练习</span><span class="ja">試してみる</span></h2>
 
 <p>
-  <span class="zh">睇住個粵音，估下日文個音讀係邊種。</span>
-  <span class="ja">広東語の音を見て、日本語の音読みがどれになるか当ててください。</span>
+  <span class="zh">根據粵音，選擇本練習中列出的日語音讀類型。</span><span class="zhs">根据粤音，选择本练习中列出的日语音读类型。</span>
+  <span class="ja">粤音を見て、練習に示された日本語の音読みの種類を選びます。</span>
 </p>
 
 <div class="quiz" id="quiz">
@@ -483,14 +480,13 @@
 </div>
 
 <a class="gamelink" href="onyomi_game.html">
-  <span class="zh">▶ 去玩練習遊戲<small>估韻尾 ・ 估音讀 ・ 估促音</small></span>
+  <span class="zh">▶ 前往練習遊戲<small>韻尾、音讀與促音</small></span><span class="zhs">▶ 前往练习游戏<small>韵尾、音读与促音</small></span>
   <span class="ja">▶ 練習ゲームへ<small>韻尾あて ・ 音読みあて ・ 促音あて</small></span>
 </a>
 
 <footer>
   <p>
-    <span class="zh">粵拼（Jyutping）根據<b>香港語言學學會</b>（LSHK）嘅方案。日文音讀以現代常用音為準，古音（歷史的假名遣い）只喺解釋時提及。<br>
-      吳音・漢音嘅分類同例語，係根據一般嘅日本語學嘅記述，由本站自行整理同撰寫。冇直接引用任何一份資料。</span>
+    <span class="zh">粵拼採用香港語言學學會（LSHK）方案。字音及用法可能有例外與地區差異。</span><span class="zhs">粤拼采用香港语言学学会（LSHK）方案。字音及用法可能有例外与地区差异。</span>
     <span class="ja">粤拼（Jyutping）は<b>香港語言学学会</b>（LSHK）方式。日本語の音読みは現代の常用音を基準にし、歴史的仮名遣いは説明のためだけに触れています。<br>
       呉音・漢音の分類と例語は、一般的な日本語学の記述にもとづき、当サイトが独自に整理・執筆したものです。特定の資料からの引用はありません。</span>
   </p>
@@ -506,13 +502,15 @@ function setLang(l){
   document.body.className='lang-'+l;
   document.getElementById('bZh').classList.toggle('on',l==='zh');
   document.getElementById('bJa').classList.toggle('on',l==='ja');
-  document.documentElement.lang = (l==='ja')?'ja':'zh-Hant';
+  document.getElementById('bZhs').classList.toggle('on',l==='zhs');
+  document.documentElement.lang=l==='ja'?'ja':l==='zhs'?'zh-Hans':'zh-Hant';
   try{localStorage.setItem(LS,l);}catch(e){}
   if(window.QZ) drawQ();
 }
 document.getElementById('bZh').onclick=function(){setLang('zh');};
+document.getElementById('bZhs').onclick=function(){setLang('zhs');};
 document.getElementById('bJa').onclick=function(){setLang('ja');};
-(function(){var l='zh';try{l=localStorage.getItem(LS)||'zh';}catch(e){}setLang(l);})();
+(function(){var l='zh';try{l=localStorage.getItem(LS)||localStorage.getItem('nnh_zh_start_lang')||'zh';}catch(e){}if(!['zh','zhs','ja'].includes(l))l='zh';setLang(l);})();
 
 /* ---- 練習 ---- */
 var BANK=[
@@ -539,12 +537,14 @@ function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()
 function newRound(){
   QZ.q=shuffle(BANK.slice()).slice(0,8); QZ.i=0; QZ.ok=0; QZ.done=false; drawQ();
 }
-function T(zh,ja){return (document.body.className==='lang-ja')?ja:zh;}
+
+function toSimplified(x){return x.replace('答對 ','答对 ').replace(' 題',' 题').replace('查看結果','查看结果').replace('下一題','下一题').replace('再試一次','再试一次').replace('題答對','题答对').replace('可以繼續練習。','可以继续练习。').replace('請返回上方複習，再試一次。','请返回上方复习，再试一次。');}
+function T(zh,ja){return document.body.className==='lang-ja'?ja:document.body.className==='lang-zhs'?toSimplified(zh):zh;}
 function drawQ(){
   if(QZ.done) return drawEnd();
   var q=QZ.q[QZ.i];
   document.getElementById('qn').textContent=T('第 '+(QZ.i+1)+' / '+QZ.q.length+' 題','第 '+(QZ.i+1)+' / '+QZ.q.length+' 問');
-  document.getElementById('qsc').textContent=T('答啱 '+QZ.ok,'正解 '+QZ.ok);
+  document.getElementById('qsc').textContent=T('答對 '+QZ.ok,'正解 '+QZ.ok);
   document.getElementById('qc').textContent=q.c;
   document.getElementById('qj').textContent=q.j;
   var o=document.getElementById('qo'); o.innerHTML='';
@@ -572,9 +572,9 @@ function answer(p,btn){
     T('<b>'+q.c+'</b> '+q.j+' → <b>'+q.on+'</b>（'+q.w+'）',
       '<b>'+q.c+'</b> '+q.j+' → <b>'+q.on+'</b>（'+q.w+'）');
   f.className='q-fb show';
-  document.getElementById('qsc').textContent=T('答啱 '+QZ.ok,'正解 '+QZ.ok);
+  document.getElementById('qsc').textContent=T('答對 '+QZ.ok,'正解 '+QZ.ok);
   var n=document.getElementById('qnext');
-  n.textContent=(QZ.i>=QZ.q.length-1)?T('睇結果','結果を見る'):T('下一題 ›','つぎへ ›');
+  n.textContent=(QZ.i>=QZ.q.length-1)?T('查看結果','結果を見る'):T('下一題 ›','つぎへ ›');
   n.className='q-next show';
 }
 document.getElementById('qnext').onclick=function(){
@@ -588,13 +588,13 @@ function drawEnd(){
   document.getElementById('qj').textContent='';
   document.getElementById('qo').innerHTML='';
   var f=document.getElementById('qf');
-  f.innerHTML=T('<b>'+QZ.ok+' / '+QZ.q.length+'</b> 題答啱。'+
-      (QZ.ok>=7?'你已經捉到個規律喇。':'返上面睇多次個表，再試過。'),
+  f.innerHTML=T('<b>'+QZ.ok+' / '+QZ.q.length+'</b> 題答對。'+
+      (QZ.ok>=7?'可以繼續練習。':'請返回上方複習，再試一次。'),
     '<b>'+QZ.ok+' / '+QZ.q.length+'</b> 正解。'+
       (QZ.ok>=7?'規則をつかめています。':'上の表をもう一度見てから、もう一度どうぞ。'));
   f.className='q-fb show';
   var n=document.getElementById('qnext');
-  n.textContent=T('再嚟一次','もう一度');
+  n.textContent=T('再試一次','もう一度');
   n.className='q-next show';
   n.onclick=function(){ newRound(); n.onclick=nextHandler; };
 }

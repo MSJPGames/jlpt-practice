@@ -392,8 +392,15 @@ function drawQ(){
   });
   var f=document.getElementById('qf'); f.className='q-fb'; f.innerHTML='';
   document.getElementById('qnext').className='q-next';
+  if(QZ.answeredChoice!==undefined){
+    var saved=QZ.answeredChoice;
+    var selected=Array.from(document.querySelectorAll('#qo .q-b')).find(function(b){return (b.dataset && b.dataset.answer===saved)||b.textContent===saved;});
+    answer(saved,selected,true);
+  }
 }
-function answer(o,btn){
+function answer(o,btn,replay){
+  if(QZ.answeredChoice!==undefined && !replay) return;
+  if(!replay) QZ.answeredChoice=o;
   var q=QZ.q[QZ.i];
   var bs=document.querySelectorAll('#qo .q-b');
   for(var i=0;i<bs.length;i++){
@@ -402,7 +409,7 @@ function answer(o,btn){
     else bs[i].className='q-b dim';
     bs[i].onclick=null;
   }
-  if(o===q.a) QZ.ok++;
+  if(o===q.a && !replay) QZ.ok++;
   var f=document.getElementById('qf');
   f.innerHTML=(o===q.a?'⭕ ':'❌ ')+'<b>'+q.c+'</b> ＝ '+q.a;
   f.className='q-fb show';
@@ -413,7 +420,7 @@ function answer(o,btn){
 }
 document.getElementById('qnext').onclick=function(){
   if(QZ.i>=QZ.q.length-1){ drawEnd(); return; }
-  QZ.i++; drawQ();
+  QZ.i++; QZ.answeredChoice=undefined; drawQ();
 };
 function drawEnd(){
   document.getElementById('qn').textContent=T('完成','おわり');

@@ -326,6 +326,9 @@ function draw(){
     choices=shuffle([right].concat(wrong)); correct=right;
   }
 
+  if(G.savedChoice!==undefined && MODE!=='soku' && choices.indexOf(G.savedChoice)<0){
+    choices[choices.length-1]=G.savedChoice;
+  }
   choices.forEach(function(ch){
     var b=document.createElement('button'); b.type='button'; b.className='ob'; b.textContent=ch;
     b.onclick=function(){ pick(ch,correct,b); };
@@ -334,9 +337,15 @@ function draw(){
   var f=document.getElementById('fb'); f.className='fb'; f.innerHTML='';
   document.getElementById('next').className='next';
   G.ans=false;
+  if(G.savedChoice!==undefined){
+    var selectedChoice=MODE==='soku'?(G.savedChoice?yes:no):G.savedChoice;
+    var selected=Array.from(document.querySelectorAll('#opts .ob')).find(function(b){return b.textContent===selectedChoice;});
+    pick(selectedChoice,correct,selected,true);
+  }
 }
-function pick(ch,correct,btn){
-  if(G.ans) return; G.ans=true;
+function pick(ch,correct,btn,replay){
+  if(G.ans && !replay) return; G.ans=true;
+  if(!replay) G.savedChoice=MODE==='soku'?(ch===T('有「っ」','っが入る')):ch;
   var q=G.q[G.i];
   /* 音読みモードでは、その字の正しい読みならどれを選んでも正解 */
   var good = (MODE==='on') ? (readingsOf(q).indexOf(ch)>=0) : (ch===correct);
@@ -347,7 +356,7 @@ function pick(ch,correct,btn){
     else if(bs[i]===btn) bs[i].className='ob ng';
     else bs[i].className='ob dim';
   }
-  if(good) G.ok++; else G.miss.push(q);
+  if(!replay){if(good) G.ok++; else G.miss.push(q);}
   var f=document.getElementById('fb'), h, body;
   if(MODE==='soku'){
     h=good?'⭕':'❌';
@@ -379,7 +388,7 @@ function pick(ch,correct,btn){
 }
 document.getElementById('next').onclick=function(){
   if(G.i>=G.q.length-1){ finish(); return; }
-  G.i++; draw();
+  G.i++; G.savedChoice=undefined; draw();
 };
 
 function finish(){

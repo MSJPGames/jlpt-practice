@@ -535,7 +535,7 @@ var OPTS=['く','つ','う','ん','長音'];
 var QZ={q:[],i:0,ok:0,done:false};
 function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
 function newRound(){
-  QZ.q=shuffle(BANK.slice()).slice(0,8); QZ.i=0; QZ.ok=0; QZ.done=false; drawQ();
+  QZ.q=shuffle(BANK.slice()).slice(0,8); QZ.i=0; QZ.ok=0; QZ.done=false; QZ.answeredChoice=undefined; drawQ();
 }
 
 function toSimplified(x){return x.replace('答對 ','答对 ').replace(' 題',' 题').replace('查看結果','查看结果').replace('下一題','下一题').replace('再試一次','再试一次').replace('題答對','题答对').replace('可以繼續練習。','可以继续练习。').replace('請返回上方複習，再試一次。','请返回上方复习，再试一次。');}
@@ -556,8 +556,15 @@ function drawQ(){
   });
   var f=document.getElementById('qf'); f.className='q-fb'; f.innerHTML='';
   document.getElementById('qnext').className='q-next';
+  if(QZ.answeredChoice!==undefined){
+    var saved=QZ.answeredChoice;
+    var selected=Array.from(document.querySelectorAll('#qo .q-b')).find(function(b){return (b.dataset && b.dataset.answer===saved)||b.textContent===saved;});
+    answer(saved,selected,true);
+  }
 }
-function answer(p,btn){
+function answer(p,btn,replay){
+  if(QZ.answeredChoice!==undefined && !replay) return;
+  if(!replay) QZ.answeredChoice=p;
   var q=QZ.q[QZ.i];
   var bs=document.querySelectorAll('#qo .q-b');
   for(var i=0;i<bs.length;i++){
@@ -566,7 +573,7 @@ function answer(p,btn){
     else bs[i].className='q-b dim';
     bs[i].onclick=null;
   }
-  if(p===q.a) QZ.ok++;
+  if(p===q.a && !replay) QZ.ok++;
   var f=document.getElementById('qf');
   f.innerHTML=(p===q.a?'⭕ ':'❌ ')+
     T('<b>'+q.c+'</b> '+q.j+' → <b>'+q.on+'</b>（'+q.w+'）',
@@ -579,7 +586,7 @@ function answer(p,btn){
 }
 document.getElementById('qnext').onclick=function(){
   if(QZ.i>=QZ.q.length-1){ QZ.done=true; drawEnd(); return; }
-  QZ.i++; drawQ();
+  QZ.i++; QZ.answeredChoice=undefined; drawQ();
 };
 function drawEnd(){
   document.getElementById('qn').textContent=T('完成','おわり');

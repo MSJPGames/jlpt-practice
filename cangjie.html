@@ -9,14 +9,14 @@
 <meta property="og:site_name" content="日本語の部屋 ・ Nihongo no Heya">
 <meta property="og:locale" content="zh_HK">
 <meta property="og:url" content="https://msjpgames.github.io/jlpt-practice/cangjie.html">
-<meta property="og:title" content="用倉頡字根睇日本漢字">
-<meta property="og:description" content="倉頡二十四字根，係香港人已經識咗嘅拆字方法。攞嚟睇日文漢字，仲可以睇埋繁體同新字體嘅分別。">
+<meta property="og:title" content="利用倉頡字根認識日本漢字">
+<meta property="og:description" content="用倉頡字根觀察日本漢字，並比較字形。">
 <meta property="og:image" content="https://msjpgames.github.io/jlpt-practice/og_cangjie.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="用倉頡字根睇日本漢字">
-<meta name="twitter:description" content="倉頡二十四字根，係香港人已經識咗嘅拆字方法。攞嚟睇日文漢字，仲可以睇埋繁體同新字體嘅分別。">
+<meta name="twitter:title" content="利用倉頡字根認識日本漢字">
+<meta name="twitter:description" content="用倉頡字根觀察日本漢字，並比較字形。">
 <meta name="twitter:image" content="https://msjpgames.github.io/jlpt-practice/og_cangjie.png">
 <meta name="description" content="倉頡輸入法の24字根は、香港人がすでに指で覚えている漢字の分解語彙。それを使って日本の漢字（新字体）の形を見る。">
 <style>
@@ -125,9 +125,11 @@
   footer{margin-top:50px;padding-top:22px;border-top:1px solid var(--line);
     font-size:12.5px;color:var(--hint);line-height:1.8;}
   footer a{color:var(--teal);}
-  .ja,.zh{display:none;}
+  .ja,.zh,.zhs{display:none;}
   body.lang-zh .zh{display:revert;}
   body.lang-ja .ja{display:revert;}
+  body.lang-zhs .zhs{display:revert;}
+  @media(max-width:500px){.langbar-in{flex-wrap:wrap}}
   @media (prefers-reduced-motion:reduce){*{transition:none!important;}}
 </style>
 </head>
@@ -135,10 +137,11 @@
 
 <div class="langbar"><div class="langbar-in">
   <button class="lb on" id="bZh" type="button">繁體中文</button>
+  <button class="lb" id="bZhs" type="button">简体中文</button>
   <button class="lb" id="bJa" type="button">日本語</button>
   <span class="navs">
-    <a class="home" href="lang.html?code=yue">‹ <span class="zh">廣東話</span><span class="ja">広東語</span></a>
-    <a class="home" href="index.html">🏠 <span class="zh">首頁</span><span class="ja">トップ</span></a>
+    <a class="home" href="lang.html?code=yue">‹ <span class="zh">廣東話</span><span class="zhs">广东话</span><span class="ja">広東語</span></a>
+    <a class="home" href="index.html">🏠 <span class="zh">首頁</span><span class="zhs">首页</span><span class="ja">トップ</span></a>
   </span>
 </div></div>
 
@@ -146,73 +149,73 @@
 
 <header>
   <div class="kicker">倉頡 · 字根 × 日本漢字</div>
-  <h1><span class="zh">用倉頡字根睇日本漢字</span><span class="ja">倉頡の字根で日本の漢字を見る</span></h1>
+  <h1><span class="zh">利用倉頡字根認識日本漢字</span><span class="zhs">利用仓颉字根认识日本汉字</span><span class="ja">倉頡の字根で日本の漢字を見る</span></h1>
   <p class="sub">
-    <span class="zh">你打咗咁多年倉頡，其實已經識咗一套拆字嘅方法。同一套字根，可以攞嚟睇日文漢字。</span>
+    <span class="zh">倉頡輸入法提供一種分析字形的方法。本頁用字根觀察日本漢字的構成。</span><span class="zhs">仓颉输入法提供一种分析字形的方法。本页用字根观察日本汉字的构成。</span>
     <span class="ja">長年倉頡を打ってきた人は、すでに漢字を分解する方法を身につけています。その同じ字根で、日本語の漢字を見ることができます。</span>
   </p>
 </header>
 
 <p class="lead">
-  <span class="zh">日本人學漢字，通常一個一個記個形。香港人唔使——你手指已經記住咗二十四個字根，見到個字就自動拆開。呢個係現成嘅優勢。</span>
+  <span class="zh">熟悉倉頡輸入法的讀者可以利用已有知識；第一次接觸的讀者也可以從以下例子開始。</span><span class="zhs">熟悉仓颉输入法的读者可以利用已有知识；第一次接触的读者也可以从以下例子开始。</span>
   <span class="ja">日本語学習者は漢字の形を一つずつ覚えるのが普通です。香港の人はその必要がありません。指がすでに24の字根を覚えていて、字を見た瞬間に分解しています。これは最初から持っている強みです。</span>
 </p>
 
-<h2><span class="zh">二十四個字根</span><span class="ja">二十四の字根</span></h2>
-<p><span class="zh">撳一下，睇下呢個形喺日文漢字入面點樣出現。</span><span class="ja">押すと、その形が日本語の漢字の中でどう現れるかが出ます。</span></p>
+<h2><span class="zh">二十四個字根</span><span class="zhs">二十四个字根</span><span class="ja">二十四の字根</span></h2>
+<p><span class="zh">選擇字根，查看包含相似部件的日本漢字。</span><span class="zhs">选择字根，查看包含相似部件的日本汉字。</span><span class="ja">押すと、その形が日本語の漢字の中でどう現れるかが出ます。</span></p>
 
 <div id="keyboard"></div>
 <div class="panel" id="panel">
-  <div class="ph"><span class="zh">撳上面嘅字根</span><span class="ja">上の字根を押してください</span></div>
+  <div class="ph"><span class="zh">請選擇上方字根</span><span class="zhs">请选择上方字根</span><span class="ja">上の字根を押してください</span></div>
 </div>
 
-<h2><span class="zh">拆字嘅次序</span><span class="ja">分解の順序</span></h2>
+<h2><span class="zh">拆字的順序</span><span class="zhs">拆字的顺序</span><span class="ja">分解の順序</span></h2>
 <table class="plain">
   <tbody>
-    <tr><td class="code">1</td><td><span class="zh">由外到內</span><span class="ja">外から内へ</span></td>
-      <td class="big">國</td><td><span class="zh">先「囗」，再入面</span><span class="ja">まず「囗」、次に中身</span></td></tr>
-    <tr><td class="code">2</td><td><span class="zh">由上到下</span><span class="ja">上から下へ</span></td>
-      <td class="big">品</td><td><span class="zh">上面個口先</span><span class="ja">上の口が先</span></td></tr>
-    <tr><td class="code">3</td><td><span class="zh">由左到右</span><span class="ja">左から右へ</span></td>
-      <td class="big">明</td><td><span class="zh">日 → 月</span><span class="ja">日 → 月</span></td></tr>
+    <tr><td class="code">1</td><td><span class="zh">由外到內</span><span class="zhs">由外到内</span><span class="ja">外から内へ</span></td>
+      <td class="big">國</td><td><span class="zh">先外部，再內部</span><span class="zhs">先外部，再内部</span><span class="ja">まず「囗」、次に中身</span></td></tr>
+    <tr><td class="code">2</td><td><span class="zh">由上到下</span><span class="zhs">由上到下</span><span class="ja">上から下へ</span></td>
+      <td class="big">品</td><td><span class="zh">先上部</span><span class="zhs">先上部</span><span class="ja">上の口が先</span></td></tr>
+    <tr><td class="code">3</td><td><span class="zh">由左到右</span><span class="zhs">由左到右</span><span class="ja">左から右へ</span></td>
+      <td class="big">明</td><td><span class="zh">日 → 月</span><span class="zhs">日 → 月</span><span class="ja">日 → 月</span></td></tr>
   </tbody>
 </table>
 <div class="callout">
-  <span class="zh"><b>最多五碼。</b>超過就取頭尾。<b>速成</b>就更簡單——只打<b>第一碼同最後一碼</b>。</span>
+  <span class="zh"><b>倉頡碼最多五碼。</b>實際取碼須遵循輸入法規則；簡易輸入法通常取首尾碼。</span><span class="zhs"><b>仓颉码最多五码。</b>实际取码须遵循输入法规则；简易输入法通常取首尾码。</span>
   <span class="ja"><b>最大5コード。</b>超えるときは頭と尾を取ります。<b>速成（クイック）</b>はもっと簡単で、<b>最初と最後の1つずつ</b>だけを打ちます。</span>
 </div>
 
-<h2><span class="zh">簡單嘅例</span><span class="ja">やさしい例</span></h2>
+<h2><span class="zh">基本例子</span><span class="zhs">基本例子</span><span class="ja">やさしい例</span></h2>
 <table class="plain">
   <thead><tr>
-    <th><span class="zh">字</span><span class="ja">字</span></th>
-    <th><span class="zh">拆開</span><span class="ja">分解</span></th>
-    <th><span class="zh">倉頡碼</span><span class="ja">倉頡コード</span></th>
-    <th><span class="zh">日文點讀</span><span class="ja">日本語の読み</span></th>
+    <th><span class="zh">字</span><span class="zhs">字</span><span class="ja">字</span></th>
+    <th><span class="zh">部件</span><span class="zhs">部件</span><span class="ja">分解</span></th>
+    <th><span class="zh">倉頡碼</span><span class="zhs">仓颉码</span><span class="ja">倉頡コード</span></th>
+    <th><span class="zh">日語讀音</span><span class="zhs">日语读音</span><span class="ja">日本語の読み</span></th>
   </tr></thead>
   <tbody id="exTable"></tbody>
 </table>
 
-<h2><span class="zh">日本漢字唔同咗形</span><span class="ja">日本の漢字は形が変わっている</span></h2>
+<h2><span class="zh">日本漢字的字形</span><span class="zhs">日本汉字的字形</span><span class="ja">日本の漢字は形が変わっている</span></h2>
 <p>
-  <span class="zh">呢度先係最緊要。你識拆繁體字，但係日文用嘅係<strong>新字體</strong>——部件唔同咗，倉頡碼自然唔同。</span>
+  <span class="zh">日本常用的新字體與繁體字有些字形不同；部件改變時，輸入碼也可能不同。</span><span class="zhs">日本常用的新字体与繁体字有些字形不同；部件改变时，输入码也可能不同。</span>
   <span class="ja">ここが一番大事なところです。繁体字を分解できても、日本語で使うのは<strong>新字体</strong>で、部品が変わっているためコードも変わります。</span>
 </p>
 <table class="plain">
   <thead><tr>
-    <th><span class="zh">繁體</span><span class="ja">繁体字</span></th>
-    <th><span class="zh">日本</span><span class="ja">日本</span></th>
-    <th><span class="zh">變咗邊度</span><span class="ja">どこが変わったか</span></th>
+    <th><span class="zh">繁體</span><span class="zhs">繁体</span><span class="ja">繁体字</span></th>
+    <th><span class="zh">日本</span><span class="zhs">日本</span><span class="ja">日本</span></th>
+    <th><span class="zh">字形差異</span><span class="zhs">字形差异</span><span class="ja">どこが変わったか</span></th>
   </tr></thead>
   <tbody id="shinTable"></tbody>
 </table>
 <div class="callout warn">
-  <span class="zh"><b>要小心：</b>日本嘅新字體 <u>唔係</u> 大陸嘅簡體字。有啲啱啱一樣（國→国、萬→万），有啲完全唔同（發→<b>発</b>／大陸係 发　　廣→<b>広</b>／大陸係 广）。當成簡體字嚟估，就會錯。</span>
+  <span class="zh"><b>注意：</b>日本新字體與中國簡體字有時相同，有時不同。例如「國→国」相同；「發→発／发」「廣→広／广」不同。</span><span class="zhs"><b>注意：</b>日本新字体与中国简体字有时相同，有时不同。例如「國→国」相同；「發→発／发」「廣→広／广」不同。</span>
   <span class="ja"><b>注意：</b>日本の新字体は中国の簡体字と<u>同じではありません</u>。一致するもの（國→国、萬→万）もあれば、まったく違うもの（發→<b>発</b>／中国は 发　　廣→<b>広</b>／中国は 广）もあります。簡体字だと思って推測すると外れます。</span>
 </div>
 
-<h2><span class="zh">試吓</span><span class="ja">試してみる</span></h2>
-<p><span class="zh">呢個日文漢字，係由邊兩個字根砌成？</span><span class="ja">この日本語の漢字は、どの字根でできていますか。</span></p>
+<h2><span class="zh">練習</span><span class="zhs">练习</span><span class="ja">試してみる</span></h2>
+<p><span class="zh">這個日本漢字由哪些部件組成？</span><span class="zhs">这个日本汉字由哪些部件组成？</span><span class="ja">この日本語の漢字は、どの字根でできていますか。</span></p>
 
 <div class="quiz" id="quiz">
   <div class="q-top"><span class="q-n" id="qn"></span><span class="q-sc" id="qsc"></span></div>
@@ -224,15 +227,13 @@
 </div>
 
 <a class="gamelink" href="onyomi_cantonese.html">
-  <span class="zh">▶ 用廣東話讀日文音讀<small>入聲 -p / -t / -k 同「っ」嘅關係</small></span>
+  <span class="zh">▶ 從廣東話了解日語音讀<small>比較入聲韻尾和日語讀音</small></span><span class="zhs">▶ 从广东话了解日语音读<small>比较入声韵尾和日语读音</small></span>
   <span class="ja">▶ 広東語で日本語の音読みを読む<small>入声 -p / -t / -k と「っ」の関係</small></span>
 </a>
 
 <footer>
   <p>
-    <span class="zh">倉頡輸入法係<b>朱邦復</b>先生喺1976年發明嘅。呢版介紹嘅係佢嘅字根體系。<br>
-      字根嘅粵音用粵拼（Jyutping・香港語言學學會方案）。倉頡碼只列出常見而確定嘅例，之後會慢慢加。<br>
-      解說同練習係本站自行撰寫，冇直接引用任何一份資料。</span>
+    <span class="zh">本頁介紹倉頡字根的基本概念；粵音使用粵拼。實際輸入方式及字形可能因系統版本而異。</span><span class="zhs">本页介绍仓颉字根的基本概念；粤音使用粤拼。实际输入方式及字形可能因系统版本而异。</span>
     <span class="ja">倉頡輸入法は<b>朱邦復</b>氏が1976年に考案したもので、このページはその字根体系を紹介しています。<br>
       字根の広東語音は粤拼（Jyutping・香港語言学学会方式）。倉頡コードは確実な基本例のみを載せ、順次追加します。<br>
       解説と練習は当サイトが独自に執筆したもので、特定の資料からの引用はありません。</span>
@@ -249,13 +250,15 @@ function setLang(l){
   document.body.className='lang-'+l;
   document.getElementById('bZh').classList.toggle('on',l==='zh');
   document.getElementById('bJa').classList.toggle('on',l==='ja');
-  document.documentElement.lang=(l==='ja')?'ja':'zh-Hant';
+  document.getElementById('bZhs').classList.toggle('on',l==='zhs');
+  document.documentElement.lang=l==='ja'?'ja':l==='zhs'?'zh-Hans':'zh-Hant';
   try{localStorage.setItem(LS,l);}catch(e){}
   drawKeys(); drawTables(); if(QZ) drawQ();
   if(SEL) showKey(SEL); else resetPanel();
 }
-function T(zh,ja){return document.body.className==='lang-ja'?ja:zh;}
+function T(zh,ja){return document.body.className==='lang-ja'?ja:document.body.className==='lang-zhs'?toSimplified(zh):zh;}
 document.getElementById('bZh').onclick=function(){setLang('zh');};
+document.getElementById('bZhs').onclick=function(){setLang('zhs');};
 document.getElementById('bJa').onclick=function(){setLang('ja');};
 
 /* ---------- 二十四字根 ----------
@@ -318,6 +321,9 @@ var SHIN=[
 ];
 
 /* ---------- 描画 ---------- */
+
+var SC=new Map([["哲理類","哲理类"],["筆畫類","笔画类"],["人體類","人体类"],["字形類","字形类"],["請選擇上方字根","请选择上方字根"],["包含這些部件的日本漢字：","包含这些部件的日本汉字："],["這個漢字由哪些部件組成？","这个汉字由哪些部件组成？"],["查看結果","查看结果"],["下一題 ›","下一题 ›"],["完成","完成"],["觀察部件有助於記憶字形。","观察部件有助于记忆字形。"],["再試一次","再试一次"]]);var ST=["上部簡化為⺍與冖","內部由「或」變為「玉」","下部不同於繁體與簡體字","下部由「貫」變為「大」","部件改為「占」與灬","字形與繁體不同","內部由「黃」變為「厶」","右側由「巠」變為「圣」","簡化為草字頭與「云」","內部簡化為「刀」"],SS=["上部简化为⺍与冖","内部由「或」变为「玉」","下部不同于繁体与简体字","下部由「貫」变为「大」","部件改为「占」与灬","字形与繁体不同","内部由「黃」变为「厶」","右侧由「巠」变为「圣」","简化为草字头与「云」","内部简化为「刀」"];SHIN.forEach(function(x,i){x.zh=ST[i];SC.set(ST[i],SS[i]);});function toSimplified(x){return SC.has(x)?SC.get(x):x.replace('答對 ','答对 ').replace(' 題',' 题');}
+
 var SEL=null;
 function drawKeys(){
   var w=document.getElementById('keyboard'); w.innerHTML='';
@@ -339,13 +345,13 @@ function drawKeys(){
 }
 function resetPanel(){
   document.getElementById('panel').innerHTML=
-    '<div class="ph">'+T('撳上面嘅字根','上の字根を押してください')+'</div>';
+    '<div class="ph">'+T('請選擇上方字根','上の字根を押してください')+'</div>';
 }
 function showKey(k){
   document.getElementById('panel').innerHTML=
     '<div class="ph">'+k.k+'　'+k.j+'</div>'+
     '<div class="pc">'+k.c+'　<span style="font-size:19px;color:var(--hint);font-weight:600;">'+k.form+'</span></div>'+
-    '<div class="pl">'+T('呢個形出現喺呢啲日文漢字：','この形をふくむ日本語の漢字：')+'</div>'+
+    '<div class="pl">'+T('包含這些部件的日本漢字：','この形をふくむ日本語の漢字：')+'</div>'+
     '<div class="kanji">'+k.jk.map(function(x){return '<span>'+x+'</span>';}).join('')+'</div>';
 }
 function drawTables(){
@@ -374,9 +380,9 @@ function newRound(){ QZ={q:shuffle(BANK.slice()).slice(0,8),i:0,ok:0}; drawQ(); 
 function drawQ(){
   var q=QZ.q[QZ.i];
   document.getElementById('qn').textContent=T('第 '+(QZ.i+1)+' / '+QZ.q.length+' 題','第 '+(QZ.i+1)+' / '+QZ.q.length+' 問');
-  document.getElementById('qsc').textContent=T('答啱 '+QZ.ok,'正解 '+QZ.ok);
+  document.getElementById('qsc').textContent=T('答對 '+QZ.ok,'正解 '+QZ.ok);
   document.getElementById('qc').textContent=q.c;
-  document.getElementById('qask').textContent=T('由邊兩個部件砌成？','どの部品でできている？');
+  document.getElementById('qask').textContent=T('這個漢字由哪些部件組成？','どの部品でできている？');
   var w=document.getElementById('qo'); w.innerHTML='';
   var bad=shuffle(DIST.filter(function(d){return d!==q.a;})).slice(0,3);
   shuffle([q.a].concat(bad)).forEach(function(o){
@@ -400,9 +406,9 @@ function answer(o,btn){
   var f=document.getElementById('qf');
   f.innerHTML=(o===q.a?'⭕ ':'❌ ')+'<b>'+q.c+'</b> ＝ '+q.a;
   f.className='q-fb show';
-  document.getElementById('qsc').textContent=T('答啱 '+QZ.ok,'正解 '+QZ.ok);
+  document.getElementById('qsc').textContent=T('答對 '+QZ.ok,'正解 '+QZ.ok);
   var n=document.getElementById('qnext');
-  n.textContent=(QZ.i>=QZ.q.length-1)?T('睇結果','結果を見る'):T('下一題 ›','つぎへ ›');
+  n.textContent=(QZ.i>=QZ.q.length-1)?T('查看結果','結果を見る'):T('下一題 ›','つぎへ ›');
   n.className='q-next show';
 }
 document.getElementById('qnext').onclick=function(){
@@ -417,10 +423,10 @@ function drawEnd(){
   document.getElementById('qo').innerHTML='';
   var f=document.getElementById('qf');
   f.innerHTML='<b>'+QZ.ok+' / '+QZ.q.length+'</b>　'+
-    T('拆字係你嘅強項，攞嚟記日文漢字啱啱好。','分解はあなたの得意分野です。日本語の漢字を覚えるのにそのまま使えます。');
+    T('觀察部件有助於記憶字形。','分解はあなたの得意分野です。日本語の漢字を覚えるのにそのまま使えます。');
   f.className='q-fb show';
   var n=document.getElementById('qnext');
-  n.textContent=T('再嚟一次','もう一度');
+  n.textContent=T('再試一次','もう一度');
   n.className='q-next show';
   n.onclick=function(){ newRound(); n.onclick=nextH; };
 }
@@ -428,7 +434,7 @@ var nextH=document.getElementById('qnext').onclick;
 
 /* 起動 */
 (function(){
-  var l='zh'; try{l=localStorage.getItem(LS)||'zh';}catch(e){}
+  var l='zh'; try{l=localStorage.getItem(LS)||localStorage.getItem('nnh_zh_start_lang')||'zh';}catch(e){} if(!['zh','zhs','ja'].includes(l))l='zh';
   drawKeys(); drawTables(); newRound(); setLang(l); resetPanel();
 })();
 </script>

@@ -121,6 +121,26 @@
   .core-steps strong { display: block; margin-bottom: 4px; }
   .core-example { margin: 0; padding: 10px; border-radius: 8px; background: #FAEEDA; }
   @media (max-width: 520px) { .core-steps { grid-template-columns: 1fr; } }
+  .ci { display: grid; gap: 7px; margin: 10px 0; }
+  .ci figure { margin: 0; padding: 8px; border-radius: 9px; background: #FAF8F4; }
+  .ci figcaption { margin-bottom: 4px; font-size: .82rem; color: #544C45; }
+  .ci-flow, .ci-time, .ci-ticks { display: flex; align-items: center; gap: 4px; }
+  .ci-node, .ci-time > *, .ci-ticks span { flex: 1; min-width: 0; overflow-wrap: anywhere; text-align: center; }
+  .ci-node { padding: 6px 3px; border: 1px solid #D8CFC4; border-radius: 7px; background: white; font-size: .86rem; line-height: 1.35; }
+  .ci .focus { color: #79371F; border-color: #A46149; background: #FAECE7; font-weight: 700; }
+  .ci .muted { background: #F1EEE8; border-style: dashed; }
+  .ci .hyp { border-style: dashed; }
+  .ci .long { flex: 1.6; }
+  .ci .short { flex: .7; }
+  .ci-arrow { flex: none; color: #79371F; font-size: .92rem; }
+  .ci-time { position: relative; isolation: isolate; font-size: .83rem; }
+  .ci-time::before { content: ""; position: absolute; inset: auto 0 0; border-bottom: 2px solid #BCAC9F; z-index: -1; }
+  .ci-time > * { padding: 4px 2px 6px; }
+  .ci-time strong { border-bottom: 4px solid #993C1D; color: #79371F; }
+  .ci-time > :last-child { border-bottom: 4px solid #C8856D; }
+  .ci-ticks b { display: block; color: #993C1D; }
+  .ci-pants { margin: 0 auto 4px; width: 42px; height: 48px; background: #547393; clip-path: polygon(8% 0,92% 0,100% 100%,60% 100%,50% 38%,40% 100%,0 100%); }
+  .ci-pants.dirty { background: radial-gradient(ellipse at 22% 23%, #67442E 0 13%, transparent 15%), radial-gradient(ellipse at 72% 48%, #67442E 0 19%, transparent 22%), radial-gradient(ellipse at 25% 77%, #67442E 0 14%, transparent 17%), radial-gradient(ellipse at 83% 88%, #67442E 0 13%, transparent 15%), #547393; }
 </style>
 </head>
 <body>
@@ -143,15 +163,13 @@
     <div class="sec-head"><span class="sec-bar"></span>意味</div>
     <div class="lead"><span class="imi-tag">状態</span>「〜が表面いちめんについている」</div>
     <div class="desc">泥・汗・血・ほこりのような<b>きたないもの</b>が表面いちめんに<b>くっついている</b>ことを表します。「借金まみれ」のように、困った状態にすっかり取り囲まれていることを比喩で表すこともあります。</div>
-    <p class="core-register"><strong>文体</strong>会話・文章の両方。泥や汗などがたくさんついた状態を、強い印象で伝えます。</p>
   </div>
 
   <div class="sec">
     <div class="sec-head"><span class="sec-bar"></span>コアイメージ</div>
-    <p class="core-scene">雨のあと、ぬかるみで転びました。</p>
-    <ol class="core-steps"><li><strong>転ぶ前</strong>ズボンはきれいだった。</li><li><strong>転んだあと</strong>ズボンのあちこちに泥がついた。</li><li><strong>その状態を言う</strong>ズボンが泥まみれだ。</li></ol>
-    <p class="core-example">転んで、ズボンが泥まみれになった。</p>
-    <p class="zu-note">表面についた汚れを思い浮かべると分かりやすい表現です。「借金まみれ」のように比喩でも使います。</p>
+    <div class="ci">
+      <figure><div class="ci-flow"><div class="ci-node"><div class="ci-pants" aria-hidden="true"></div>転ぶ前</div><span class="ci-arrow">→</span><div class="ci-node focus"><div class="ci-pants dirty" aria-hidden="true"></div>泥まみれ</div></div></figure>
+    </div>
   </div>
 
   <div class="sec">

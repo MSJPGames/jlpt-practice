@@ -116,6 +116,24 @@
   .usage-register, .usage-scene { border-radius: 8px; padding: 10px 12px; margin-top: 10px; background: #F1EEE8; }
   .usage-scene p { margin: 0 0 6px; }
   .usage-scene .usage-example { padding: 8px 10px; margin: 0; border-radius: 6px; background: #FAEEDA; color: #633D16; }
+  .ci { display: grid; gap: 7px; margin: 10px 0; }
+  .ci figure { margin: 0; padding: 8px; border-radius: 9px; background: #FAF8F4; }
+  .ci figcaption { margin-bottom: 4px; font-size: .82rem; color: #544C45; }
+  .ci-flow, .ci-time, .ci-ticks { display: flex; align-items: center; gap: 4px; }
+  .ci-node, .ci-time > *, .ci-ticks span { flex: 1; min-width: 0; overflow-wrap: anywhere; text-align: center; }
+  .ci-node { padding: 6px 3px; border: 1px solid #D8CFC4; border-radius: 7px; background: white; font-size: .86rem; line-height: 1.35; }
+  .ci .focus { color: #79371F; border-color: #A46149; background: #FAECE7; font-weight: 700; }
+  .ci .muted { background: #F1EEE8; border-style: dashed; }
+  .ci .hyp { border-style: dashed; }
+  .ci .long { flex: 1.6; }
+  .ci .short { flex: .7; }
+  .ci-arrow { flex: none; color: #79371F; font-size: .92rem; }
+  .ci-time { position: relative; isolation: isolate; font-size: .83rem; }
+  .ci-time::before { content: ""; position: absolute; inset: auto 0 0; border-bottom: 2px solid #BCAC9F; z-index: -1; }
+  .ci-time > * { padding: 4px 2px 6px; }
+  .ci-time strong { border-bottom: 4px solid #993C1D; color: #79371F; }
+  .ci-time > :last-child { border-bottom: 4px solid #C8856D; }
+  .ci-ticks b { display: block; color: #993C1D; }
 </style>
 </head>
 <body>
@@ -138,13 +156,13 @@
     <div class="sec-head"><span class="sec-bar"></span>意味</div>
     <div class="lead"><span class="imi-tag">時点・場面</span>「〜をするときに」</div>
     <div class="desc">特別なできごとや行為が<b>始まるとき</b>に、そのために必要な準備・確認・注意を述べる言い方です。公式の場面で、ふだんとはちがう重要な場面であることを伝えるために使われる、<b>かたい表現</b>です。</div>
-    <p class="usage-register"><strong>文体</strong>　改まった会話・文章。利用案内、式典のあいさつ、手続きの説明などに使います。</p>
   </div>
 
   <div class="sec">
     <div class="sec-head"><span class="sec-bar"></span>コアイメージ</div>
-    <div class="usage-scene"><p><strong>利用する人への案内</strong></p><p>施設を使う前に確認してほしいことがあり、案内文で利用者に伝えます。</p><p class="usage-example">ご利用に際しては、注意事項をよくお読みください。</p></div>
-    <div class="usage-scene"><p><strong>卒業のあいさつ</strong></p><p>卒業という節目に、それまでお世話になった先生に感謝を伝えます。</p><p class="usage-example">卒業に際し、お世話になった先生方にお礼を申し上げます。</p></div>
+    <div class="ci">
+      <figure><figcaption>施設の利用</figcaption><div class="ci-flow"><span class="ci-node focus">注意を読む</span><span class="ci-arrow">→</span><span class="ci-node ">使い始める</span></div></figure><figure><figcaption>卒業式</figcaption><div class="ci-flow"><span class="ci-node ">卒業の節目</span><span class="ci-arrow">＋</span><span class="ci-node focus">先生にお礼を言う</span></div></figure>
+    </div>
   </div>
 
   <div class="sec">

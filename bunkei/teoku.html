@@ -116,6 +116,24 @@
   .usage-register, .usage-scene { border-radius: 8px; padding: 10px 12px; margin-top: 10px; background: #F1EEE8; }
   .usage-scene p { margin: 0 0 6px; }
   .usage-scene .usage-example { padding: 8px 10px; margin: 0; border-radius: 6px; background: #FAEEDA; color: #633D16; }
+  .ci { display: grid; gap: 7px; margin: 10px 0; }
+  .ci figure { margin: 0; padding: 8px; border-radius: 9px; background: #FAF8F4; }
+  .ci figcaption { margin-bottom: 4px; font-size: .82rem; color: #544C45; }
+  .ci-flow, .ci-time, .ci-ticks { display: flex; align-items: center; gap: 4px; }
+  .ci-node, .ci-time > *, .ci-ticks span { flex: 1; min-width: 0; overflow-wrap: anywhere; text-align: center; }
+  .ci-node { padding: 6px 3px; border: 1px solid #D8CFC4; border-radius: 7px; background: white; font-size: .86rem; line-height: 1.35; }
+  .ci .focus { color: #79371F; border-color: #A46149; background: #FAECE7; font-weight: 700; }
+  .ci .muted { background: #F1EEE8; border-style: dashed; }
+  .ci .hyp { border-style: dashed; }
+  .ci .long { flex: 1.6; }
+  .ci .short { flex: .7; }
+  .ci-arrow { flex: none; color: #79371F; font-size: .92rem; }
+  .ci-time { position: relative; isolation: isolate; font-size: .83rem; }
+  .ci-time::before { content: ""; position: absolute; inset: auto 0 0; border-bottom: 2px solid #BCAC9F; z-index: -1; }
+  .ci-time > * { padding: 4px 2px 6px; }
+  .ci-time strong { border-bottom: 4px solid #993C1D; color: #79371F; }
+  .ci-time > :last-child { border-bottom: 4px solid #C8856D; }
+  .ci-ticks b { display: block; color: #993C1D; }
 </style>
 </head>
 <body>
@@ -140,13 +158,13 @@
     <div class="lead"><span class="imi-tag">準備</span>あとのために、前もってする</div>
     <div class="lead"><span class="imi-tag">放置</span>そのままの状態をつづける</div>
     <div class="desc">「〜ておく」は、動詞のて形に「おく」をつけた形です。一つめは、あとで何かをするために、いま前もってしておくという意味です。二つめは、目の前のものにさわらないで、そのままの状態をつづけるという意味です。どちらも「そのあとのことを考えて、いまこうすると自分できめる」ところが同じです。</div>
-    <p class="usage-register"><strong>文体</strong>　会話・文章の両方。日常会話では「置いておいて」が「置いといて」になることがあります。</p>
   </div>
 
   <div class="sec">
     <div class="sec-head"><span class="sec-bar"></span>コアイメージ</div>
-    <div class="usage-scene"><p><strong>あとで使うために準備</strong></p><p>会議では全員に資料を配ります。始まる前に、必要な部数を用意します。</p><p class="usage-example">会議の前に、資料をコピーしておきます。</p></div>
-    <div class="usage-scene"><p><strong>あとのために状態を保つ</strong></p><p>今は席を離れますが、戻ったら同じパソコンを使います。電源を入れた状態のままにしてもらいます。</p><p class="usage-example">まだ使うので、パソコンはつけておいてください。</p></div>
+    <div class="ci">
+      <figure><figcaption>準備</figcaption><div class="ci-flow"><span class="ci-node focus">資料をコピー</span><span class="ci-arrow">→</span><span class="ci-node ">会議で配る</span></div></figure><figure><figcaption>そのまま</figcaption><div class="ci-time"><span>パソコン ON</span><strong>席を離れる</strong><span>戻って使う</span></div></figure>
+    </div>
   </div>
 
   <div class="sec">

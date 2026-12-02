@@ -113,6 +113,24 @@
 
   @media (min-width: 700px)  { .container { zoom: 1.3; } }
   @media (min-width: 1100px) { .container { zoom: 1.5; } }
+  .ci { display: grid; gap: 7px; margin: 10px 0; }
+  .ci figure { margin: 0; padding: 8px; border-radius: 9px; background: #FAF8F4; }
+  .ci figcaption { margin-bottom: 4px; font-size: .82rem; color: #544C45; }
+  .ci-flow, .ci-time, .ci-ticks { display: flex; align-items: center; gap: 4px; }
+  .ci-node, .ci-time > *, .ci-ticks span { flex: 1; min-width: 0; overflow-wrap: anywhere; text-align: center; }
+  .ci-node { padding: 6px 3px; border: 1px solid #D8CFC4; border-radius: 7px; background: white; font-size: .86rem; line-height: 1.35; }
+  .ci .focus { color: #79371F; border-color: #A46149; background: #FAECE7; font-weight: 700; }
+  .ci .muted { background: #F1EEE8; border-style: dashed; }
+  .ci .hyp { border-style: dashed; }
+  .ci .long { flex: 1.6; }
+  .ci .short { flex: .7; }
+  .ci-arrow { flex: none; color: #79371F; font-size: .92rem; }
+  .ci-time { position: relative; isolation: isolate; font-size: .83rem; }
+  .ci-time::before { content: ""; position: absolute; inset: auto 0 0; border-bottom: 2px solid #BCAC9F; z-index: -1; }
+  .ci-time > * { padding: 4px 2px 6px; }
+  .ci-time strong { border-bottom: 4px solid #993C1D; color: #79371F; }
+  .ci-time > :last-child { border-bottom: 4px solid #C8856D; }
+  .ci-ticks b { display: block; color: #993C1D; }
 </style>
 </head>
 <body>
@@ -139,8 +157,9 @@
 
   <div class="sec">
     <div class="sec-head"><span class="sec-bar"></span>コアイメージ</div>
-    <svg class="zu" viewBox="0 0 460 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ある出来事を起点に変化した状態が続いていることを示す図"><defs><marker id="ar" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#993C1D"/></marker></defs><marker id="ar2" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#9E9890"/></marker><text x="230" y="32" text-anchor="middle" font-size="11.5" font-weight="700" fill="#993C1D" font-family="sans-serif">そのときを境に、ずっと変わったまま</text><path d="M30 130 L424 130" fill="none" stroke="#993C1D" stroke-width="2.0" marker-end="url(#ar)"/><rect x="34" y="62" width="116" height="50" rx="12" fill="#FAF8F4" stroke="#E2DDD6" stroke-width="1.6"/><text x="92.0" y="92.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#6B6560" font-family="sans-serif">変化前</text><line x1="176" y1="52" x2="176" y2="142" stroke="#A0392E" stroke-width="4" stroke-dasharray="8 5"/><text x="176" y="44" text-anchor="middle" font-size="11" font-weight="700" fill="#A0392E" font-family="sans-serif">きっかけ</text><rect x="196" y="62" width="232" height="50" rx="12" fill="#FAECE7" stroke="#993C1D" stroke-width="1.8"/><text x="312.0" y="82.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#993C1D" font-family="sans-serif">変化後の状態が続く</text><text x="312.0" y="99.0" text-anchor="middle" font-size="10.5" font-weight="400" fill="#6B6560" font-family="sans-serif">ずっと</text><text x="230" y="172" text-anchor="middle" font-size="11.5" font-weight="400" fill="#6B6560" font-family="sans-serif">足をけがしてからというもの、歩けない</text><text x="230" y="194" text-anchor="middle" font-size="11.5" font-weight="400" fill="#6B6560" font-family="sans-serif">「〜以来」より気持ちがこもる</text></svg>
-    <div class="zu-note">大事なのは<b>変化がずっと続いている</b>ことです。すぐ元にもどるようなことには使いません。</div>
+    <div class="ci">
+      <figure><div class="ci-time"><span>長く歩けた</span><strong>足をけがする</strong><span>長く歩けない ━</span></div></figure>
+    </div>
   </div>
 
   <div class="sec">

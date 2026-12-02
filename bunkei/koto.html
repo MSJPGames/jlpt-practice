@@ -116,6 +116,24 @@
   .usage-register, .usage-scene { border-radius: 8px; padding: 10px 12px; margin-top: 10px; background: #F1EEE8; }
   .usage-scene p { margin: 0 0 6px; }
   .usage-scene .usage-example { padding: 8px 10px; margin: 0; border-radius: 6px; background: #FAEEDA; color: #633D16; }
+  .ci { display: grid; gap: 7px; margin: 10px 0; }
+  .ci figure { margin: 0; padding: 8px; border-radius: 9px; background: #FAF8F4; }
+  .ci figcaption { margin-bottom: 4px; font-size: .82rem; color: #544C45; }
+  .ci-flow, .ci-time, .ci-ticks { display: flex; align-items: center; gap: 4px; }
+  .ci-node, .ci-time > *, .ci-ticks span { flex: 1; min-width: 0; overflow-wrap: anywhere; text-align: center; }
+  .ci-node { padding: 6px 3px; border: 1px solid #D8CFC4; border-radius: 7px; background: white; font-size: .86rem; line-height: 1.35; }
+  .ci .focus { color: #79371F; border-color: #A46149; background: #FAECE7; font-weight: 700; }
+  .ci .muted { background: #F1EEE8; border-style: dashed; }
+  .ci .hyp { border-style: dashed; }
+  .ci .long { flex: 1.6; }
+  .ci .short { flex: .7; }
+  .ci-arrow { flex: none; color: #79371F; font-size: .92rem; }
+  .ci-time { position: relative; isolation: isolate; font-size: .83rem; }
+  .ci-time::before { content: ""; position: absolute; inset: auto 0 0; border-bottom: 2px solid #BCAC9F; z-index: -1; }
+  .ci-time > * { padding: 4px 2px 6px; }
+  .ci-time strong { border-bottom: 4px solid #993C1D; color: #79371F; }
+  .ci-time > :last-child { border-bottom: 4px solid #C8856D; }
+  .ci-ticks b { display: block; color: #993C1D; }
 </style>
 </head>
 <body>
@@ -138,13 +156,13 @@
     <div class="sec-head"><span class="sec-bar"></span>意味</div>
     <div class="lead"><span class="imi-tag">指示・命令</span>「〜しなさい」「〜してはいけない」</div>
     <div class="desc">文末に使って、<b>規則・禁止事項・注意事項</b>を伝える言い方です。学校や職場などの団体でよく使われ、<b>おもに書面</b>で目にします。規則を確認するときには、口頭で使われることもあります。</div>
-    <p class="usage-register"><strong>文体</strong>　規則・指示の書き言葉。掲示や書類で、守るべき行動を短く示します。</p>
   </div>
 
   <div class="sec">
     <div class="sec-head"><span class="sec-bar"></span>コアイメージ</div>
-    <div class="usage-scene"><p><strong>してほしいことを指示</strong></p><p>申請書に署名がないと受け付けられません。提出前の注意事項に、必要な行動を書きます。</p><p class="usage-example">提出書類には必ず署名すること。</p></div>
-    <div class="usage-scene"><p><strong>してはいけないことを指示</strong></p><p>学校の掲示に、廊下でしてはいけない行動を書きます。</p><p class="usage-example">廊下を走らないこと。</p></div>
+    <div class="ci">
+      <figure class="ci-notice"><figcaption>提出書類</figcaption><div class="ci-flow"><span class="ci-node focus">✓ 署名すること</span></div></figure><figure class="ci-notice"><figcaption>学校の廊下</figcaption><div class="ci-flow"><span class="ci-node muted">× 走らないこと</span></div></figure>
+    </div>
   </div>
 
   <div class="sec">

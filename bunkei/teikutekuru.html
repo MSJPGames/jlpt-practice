@@ -113,6 +113,24 @@
 
   @media (min-width: 700px)  { .container { zoom: 1.3; } }
   @media (min-width: 1100px) { .container { zoom: 1.5; } }
+  .ci { display: grid; gap: 7px; margin: 10px 0; }
+  .ci figure { margin: 0; padding: 8px; border-radius: 9px; background: #FAF8F4; }
+  .ci figcaption { margin-bottom: 4px; font-size: .82rem; color: #544C45; }
+  .ci-flow, .ci-time, .ci-ticks { display: flex; align-items: center; gap: 4px; }
+  .ci-node, .ci-time > *, .ci-ticks span { flex: 1; min-width: 0; overflow-wrap: anywhere; text-align: center; }
+  .ci-node { padding: 6px 3px; border: 1px solid #D8CFC4; border-radius: 7px; background: white; font-size: .86rem; line-height: 1.35; }
+  .ci .focus { color: #79371F; border-color: #A46149; background: #FAECE7; font-weight: 700; }
+  .ci .muted { background: #F1EEE8; border-style: dashed; }
+  .ci .hyp { border-style: dashed; }
+  .ci .long { flex: 1.6; }
+  .ci .short { flex: .7; }
+  .ci-arrow { flex: none; color: #79371F; font-size: .92rem; }
+  .ci-time { position: relative; isolation: isolate; font-size: .83rem; }
+  .ci-time::before { content: ""; position: absolute; inset: auto 0 0; border-bottom: 2px solid #BCAC9F; z-index: -1; }
+  .ci-time > * { padding: 4px 2px 6px; }
+  .ci-time strong { border-bottom: 4px solid #993C1D; color: #79371F; }
+  .ci-time > :last-child { border-bottom: 4px solid #C8856D; }
+  .ci-ticks b { display: block; color: #993C1D; }
 </style>
 </head>
 <body>
@@ -141,13 +159,9 @@
 
   <div class="sec">
     <div class="sec-head"><span class="sec-bar"></span>コアイメージ</div>
-    <div class="zu-cap">① 芯：きじゅんは「話し手の いま」</div>
-    <svg class="zu" viewBox="0 0 460 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="話し手のいまを中心に、むかしからいまへ向かう「〜てくる」と、いまから先へ進む「〜ていく」を時間の線であらわした図"><defs><marker id="ar" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#3C3489"/></marker></defs><marker id="ar2" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#9E9890"/></marker><text x="230" y="24" text-anchor="middle" font-size="12.5" font-weight="700" fill="#3C3489" font-family="sans-serif">きじゅんは、いつも「話し手の いま」</text><rect x="214" y="40" width="32" height="110" rx="6" fill="#EEEDFE" stroke="#E2DDD6" stroke-width="1.2"/><path d="M24 160 L436 160" fill="none" stroke="#9E9890" stroke-width="1.4" marker-end="url(#ar2)"/><path d="M54 84 L206 84" fill="none" stroke="#3C3489" stroke-width="1.8" marker-end="url(#ar)"/><text x="130" y="72" text-anchor="middle" font-size="12.5" font-weight="700" fill="#3C3489" font-family="sans-serif">〜てくる</text><text x="130" y="106" text-anchor="middle" font-size="10.5" fill="#6B6560" font-family="sans-serif">むかしから いまへ</text><path d="M254 84 L410 84" fill="none" stroke="#3C3489" stroke-width="1.8" marker-end="url(#ar)"/><text x="332" y="72" text-anchor="middle" font-size="12.5" font-weight="700" fill="#3C3489" font-family="sans-serif">〜ていく</text><text x="332" y="106" text-anchor="middle" font-size="10.5" fill="#6B6560" font-family="sans-serif">いまから さきへ</text><text x="230" y="178" text-anchor="middle" font-size="11" font-weight="700" fill="#3C3489" font-family="sans-serif">いま</text><text x="60" y="178" text-anchor="middle" font-size="10.5" fill="#6B6560" font-family="sans-serif">むかし</text><text x="404" y="178" text-anchor="middle" font-size="10.5" fill="#6B6560" font-family="sans-serif">これから</text><text x="436" y="150" text-anchor="end" font-size="10.5" fill="#9E9890" font-family="sans-serif">時間</text></svg>
-    <div class="zu-cap">② 変化：だんだん そうなる</div>
-    <svg class="zu" viewBox="0 0 460 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="だんだん変わる量を折れ線であらわし、いままでの部分を「〜てきた」、これからの部分を「〜ていく」と示した図"><defs><marker id="ar" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#3C3489"/></marker></defs><marker id="ar2" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#9E9890"/></marker><text x="230" y="20" text-anchor="middle" font-size="12.5" font-weight="700" fill="#3C3489" font-family="sans-serif">変化：どこまで来たか、これからどうなるか</text><path d="M40 44 L40 160" fill="none" stroke="#9E9890" stroke-width="1.2"/><path d="M40 160 L436 160" fill="none" stroke="#9E9890" stroke-width="1.4" marker-end="url(#ar2)"/><path d="M226 44 L226 166" fill="none" stroke="#9E9890" stroke-width="1" stroke-dasharray="4 4"/><text x="226" y="38" text-anchor="middle" font-size="11" font-weight="700" fill="#3C3489" font-family="sans-serif">いま</text><path d="M52 148 L110 134 L168 114 L226 92" fill="none" stroke="#6B6560" stroke-width="2"/><path d="M226 92 L288 74 L346 60 L404 48" fill="none" stroke="#3C3489" stroke-width="2" marker-end="url(#ar)"/><text x="112" y="122" text-anchor="middle" font-size="11.5" font-weight="700" fill="#6B6560" font-family="sans-serif">〜てきた</text><text x="332" y="52" text-anchor="middle" font-size="11.5" font-weight="700" fill="#3C3489" font-family="sans-serif">〜ていく</text><text x="120" y="180" text-anchor="middle" font-size="10.5" fill="#6B6560" font-family="sans-serif">ふえてきた（いままで）</text><text x="340" y="180" text-anchor="middle" font-size="10.5" fill="#6B6560" font-family="sans-serif">ふえていく（これから）</text></svg>
-    <div class="zu-cap">③ 移動：はなれる／近づく</div>
-    <svg class="zu" viewBox="0 0 460 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="話し手のいる所を左に置き、そこからはなれる「〜ていく」と、そこへ近づく「〜てくる」を、向きのちがう二本の矢印であらわした図"><defs><marker id="ar" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#3C3489"/></marker></defs><marker id="ar2" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#9E9890"/></marker><text x="230" y="22" text-anchor="middle" font-size="12.5" font-weight="700" fill="#3C3489" font-family="sans-serif">移動：話し手のいる所が 中心</text><rect x="30" y="70" width="106" height="56" rx="8" fill="#EEEDFE" stroke="#3C3489" stroke-width="1.5"/><text x="83" y="94" text-anchor="middle" font-size="12" font-weight="700" fill="#3C3489" font-family="sans-serif">話し手</text><text x="83" y="112" text-anchor="middle" font-size="10.5" fill="#6B6560" font-family="sans-serif">いる所</text><path d="M146 82 L392 82" fill="none" stroke="#3C3489" stroke-width="1.8" marker-end="url(#ar)"/><text x="268" y="70" text-anchor="middle" font-size="11.5" font-weight="700" fill="#3C3489" font-family="sans-serif">〜ていく（はなれる）</text><text x="268" y="100" text-anchor="middle" font-size="10.5" fill="#6B6560" font-family="sans-serif">駅まで 歩いていく</text><path d="M392 132 L146 132" fill="none" stroke="#3C3489" stroke-width="1.8" marker-end="url(#ar)"/><text x="268" y="154" text-anchor="middle" font-size="11.5" font-weight="700" fill="#3C3489" font-family="sans-serif">〜てくる（近づく）</text><text x="268" y="174" text-anchor="middle" font-size="10.5" fill="#6B6560" font-family="sans-serif">パンを 買ってくる</text><text x="418" y="110" text-anchor="middle" font-size="10.5" fill="#9E9890" font-family="sans-serif">むこう</text></svg>
-    <div class="zu-note">図の②と③は、べつのことのように見えますが、芯は同じです。<b>いまから さきへ</b>なら「〜ていく」、<b>いまの ほうへ</b>なら「〜てくる」と考えてください。</div>
+    <div class="ci">
+      <figure><figcaption>時間</figcaption><div class="ci-flow"><span class="ci-node ">過去（〜てきた）</span><span class="ci-arrow">→</span><span class="ci-node focus">今</span><span class="ci-arrow">→</span><span class="ci-node ">未来（〜ていく）</span></div></figure><figure><figcaption>場所</figcaption><div class="ci-flow"><span class="ci-node ">近づく（〜てくる）</span><span class="ci-arrow">→</span><span class="ci-node focus">話し手</span><span class="ci-arrow">→</span><span class="ci-node ">離れる（〜ていく）</span></div></figure>
+    </div>
   </div>
 
   <div class="sec">

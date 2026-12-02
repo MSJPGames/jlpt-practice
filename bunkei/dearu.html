@@ -116,6 +116,26 @@
   .usage-register, .usage-scene { border-radius: 8px; padding: 10px 12px; margin: 10px 0; background: #F1EEE8; }
   .usage-scene p { margin: 0 0 6px; }
   .usage-scene p:last-child { margin: 0; }
+  .ci { display: grid; gap: 7px; margin: 10px 0; }
+  .ci figure { margin: 0; padding: 8px; border-radius: 9px; background: #FAF8F4; }
+  .ci figcaption { margin-bottom: 4px; font-size: .82rem; color: #544C45; }
+  .ci-flow, .ci-time, .ci-ticks { display: flex; align-items: center; gap: 4px; }
+  .ci-node, .ci-time > *, .ci-ticks span { flex: 1; min-width: 0; overflow-wrap: anywhere; text-align: center; }
+  .ci-node { padding: 6px 3px; border: 1px solid #D8CFC4; border-radius: 7px; background: white; font-size: .86rem; line-height: 1.35; }
+  .ci .focus { color: #79371F; border-color: #A46149; background: #FAECE7; font-weight: 700; }
+  .ci .muted { background: #F1EEE8; border-style: dashed; }
+  .ci .hyp { border-style: dashed; }
+  .ci .long { flex: 1.6; }
+  .ci .short { flex: .7; }
+  .ci-arrow { flex: none; color: #79371F; font-size: .92rem; }
+  .ci-time { position: relative; isolation: isolate; font-size: .83rem; }
+  .ci-time::before { content: ""; position: absolute; inset: auto 0 0; border-bottom: 2px solid #BCAC9F; z-index: -1; }
+  .ci-time > * { padding: 4px 2px 6px; }
+  .ci-time strong { border-bottom: 4px solid #993C1D; color: #79371F; }
+  .ci-time > :last-child { border-bottom: 4px solid #C8856D; }
+  .ci-ticks b { display: block; color: #993C1D; }
+  .ci-table { border-collapse: collapse; table-layout: fixed; width: 100%; font-size: .78rem; }
+  .ci-table th, .ci-table td { padding: 5px 2px; border: 1px solid #D8CFC4; text-align: center; overflow-wrap: anywhere; }
 </style>
 </head>
 <body>
@@ -140,17 +160,13 @@
     <div class="lead"><span class="imi-tag">＝〜だ</span>意味は「〜だ」と同じ。言い切る形</div>
     <div class="lead"><span class="imi-tag">書きことば</span>論文・新聞・説明文など、かたい文章で使う</div>
     <div class="desc">「〜である」は、「〜だ」のかたい書きことばの形です。意味は「〜だ」と同じですが、論文やレポート、新聞、説明文のような、かたい文章の中で使います。話すときには使いません。名詞やな形容詞のあとに付いて、「学生である」「必要である」の形になります。文をつづけるときは「〜であり、」、理由を言うときは「〜であるため」にします。</div>
-    <p class="usage-register"><strong>文体の目安</strong>　書き言葉寄り。論文・報告・説明文のほか、改まった演説にも使われます。</p>
   </div>
 
   <div class="sec">
     <div class="sec-head"><span class="sec-bar"></span>コアイメージ</div>
-    <div class="usage-scene"><p>調査報告書の冒頭で、何を明らかにする調査なのかを示します。</p><p><strong>この調査の目的は、通学にかかる時間を知ることである。</strong></p><p>報告書では「である」で言い切り、調査の目的を明示しています。</p></div>
-    <div class="zu-cap">① です・ます体／だ体／である体</div>
-    <svg class="zu" viewBox="0 0 460 212" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="です・ます体、だ体、である体の三つについて、名詞・な形容詞・い形容詞・動詞の文末の形をならべた表の図"><defs><marker id="ar" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#3C3489"/></marker></defs><marker id="ar2" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#9E9890"/></marker><text x="230" y="16" text-anchor="middle" font-size="12.5" fill="#3C3489" font-weight="700" font-family="sans-serif">文の しめくくり方は 三つ</text><rect x="14" y="26" width="432" height="146" rx="6" fill="#FAF8F4" stroke="#E2DDD6" stroke-width="1.5"/><rect x="334" y="26" width="112" height="146" rx="6" fill="#EEEDFE" stroke="#3C3489" stroke-width="1.8"/><path d="M14 52 L446 52" fill="none" stroke="#E2DDD6" stroke-width="1.2"/><path d="M14 82 L446 82" fill="none" stroke="#E2DDD6" stroke-width="1.2"/><path d="M14 112 L446 112" fill="none" stroke="#E2DDD6" stroke-width="1.2"/><path d="M14 142 L446 142" fill="none" stroke="#E2DDD6" stroke-width="1.2"/><path d="M110 26 L110 172" fill="none" stroke="#E2DDD6" stroke-width="1.2"/><path d="M222 26 L222 172" fill="none" stroke="#E2DDD6" stroke-width="1.2"/><text x="62" y="45" text-anchor="middle" font-size="10.5" fill="#6B6560" font-family="sans-serif">もとの形</text><text x="166" y="45" text-anchor="middle" font-size="11" fill="#1C1C1C" font-weight="700" font-family="sans-serif">です・ます体</text><text x="278" y="45" text-anchor="middle" font-size="11" fill="#1C1C1C" font-weight="700" font-family="sans-serif">だ体</text><text x="390" y="45" text-anchor="middle" font-size="11" fill="#3C3489" font-weight="700" font-family="sans-serif">である体</text><text x="62" y="72" text-anchor="middle" font-size="10" fill="#6B6560" font-family="sans-serif">名詞（学生）</text><text x="166" y="72" text-anchor="middle" font-size="11.5" fill="#1C1C1C" font-family="sans-serif">学生です</text><text x="278" y="72" text-anchor="middle" font-size="11.5" fill="#1C1C1C" font-family="sans-serif">学生だ</text><text x="390" y="72" text-anchor="middle" font-size="11.5" fill="#3C3489" font-weight="700" font-family="sans-serif">学生である</text><text x="62" y="102" text-anchor="middle" font-size="10" fill="#6B6560" font-family="sans-serif">な形容詞（静か）</text><text x="166" y="102" text-anchor="middle" font-size="11.5" fill="#1C1C1C" font-family="sans-serif">静かです</text><text x="278" y="102" text-anchor="middle" font-size="11.5" fill="#1C1C1C" font-family="sans-serif">静かだ</text><text x="390" y="102" text-anchor="middle" font-size="11.5" fill="#3C3489" font-weight="700" font-family="sans-serif">静かである</text><text x="62" y="132" text-anchor="middle" font-size="10" fill="#6B6560" font-family="sans-serif">い形容詞（高い）</text><text x="166" y="132" text-anchor="middle" font-size="11.5" fill="#1C1C1C" font-family="sans-serif">高いです</text><text x="278" y="132" text-anchor="middle" font-size="11.5" fill="#1C1C1C" font-family="sans-serif">高い</text><text x="390" y="132" text-anchor="middle" font-size="11.5" fill="#6B6560" font-family="sans-serif">高い</text><text x="62" y="162" text-anchor="middle" font-size="10" fill="#6B6560" font-family="sans-serif">動詞（書く）</text><text x="166" y="162" text-anchor="middle" font-size="11.5" fill="#1C1C1C" font-family="sans-serif">書きます</text><text x="278" y="162" text-anchor="middle" font-size="11.5" fill="#1C1C1C" font-family="sans-serif">書く</text><text x="390" y="162" text-anchor="middle" font-size="11.5" fill="#6B6560" font-family="sans-serif">書く</text><text x="230" y="190" text-anchor="middle" font-size="10.5" fill="#6B6560" font-family="sans-serif">「である」が つくのは 名詞と な形容詞。い形容詞と 動詞は だ体と 同じ</text><text x="230" y="206" text-anchor="middle" font-size="10.5" fill="#6B6560" font-family="sans-serif">一つの 文章の 中では、どれか 一つに さいごまで そろえる</text></svg>
-    <div class="zu-cap">② どこで 使うか</div>
-    <svg class="zu" viewBox="0 0 460 196" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="である体は論文や新聞などのかたい文章で使い、話しことばやメールでは使わないことを示した図"><defs><marker id="ar" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#3C3489"/></marker></defs><marker id="ar2" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#9E9890"/></marker><text x="230" y="18" text-anchor="middle" font-size="12.5" fill="#3C3489" font-weight="700" font-family="sans-serif">である体は、かたい 文章の 中だけ</text><rect x="14" y="30" width="204" height="114" rx="8" fill="#EEEDFE" stroke="#3C3489" stroke-width="1.8"/><text x="116" y="52" text-anchor="middle" font-size="12" fill="#3C3489" font-weight="700" font-family="sans-serif">○ 使うところ</text><text x="116" y="76" text-anchor="middle" font-size="11.5" fill="#1C1C1C" font-family="sans-serif">論文・レポート</text><text x="116" y="98" text-anchor="middle" font-size="11.5" fill="#1C1C1C" font-family="sans-serif">新聞・説明文・辞書</text><text x="116" y="124" text-anchor="middle" font-size="10.5" fill="#6B6560" font-family="sans-serif">読む人が 決まっていない 文</text><rect x="242" y="30" width="204" height="114" rx="8" fill="#FAF8F4" stroke="#A0392E" stroke-width="1.5" stroke-dasharray="5 4"/><text x="344" y="52" text-anchor="middle" font-size="12" fill="#A0392E" font-weight="700" font-family="sans-serif">× 使わないところ</text><text x="344" y="76" text-anchor="middle" font-size="11.5" fill="#1C1C1C" font-family="sans-serif">友だちとの 話・会話</text><text x="344" y="98" text-anchor="middle" font-size="11.5" fill="#1C1C1C" font-family="sans-serif">メール・手紙・案内</text><text x="344" y="124" text-anchor="middle" font-size="10.5" fill="#6B6560" font-family="sans-serif">→「です」「だ」を 使う</text><text x="230" y="168" text-anchor="middle" font-size="11.5" fill="#1C1C1C" font-family="sans-serif">話すときに「わたしは学生である」とは 言わない</text><text x="230" y="188" text-anchor="middle" font-size="10.5" fill="#6B6560" font-family="sans-serif">中身は 同じでも、場面に 合わないと へんに 聞こえる</text></svg>
-    <div class="zu-note">「である体」は<b>文章のかたさ</b>を決める形です。一つの文章の中で「です・ます体」とまぜないで、さいごまで同じ体でそろえます。</div>
+    <div class="ci">
+      <table class="ci-table"><thead><tr><th scope="col">品詞</th><th scope="col">です・ます体</th><th scope="col">だ体</th><th scope="col">である体</th></tr></thead><tbody><tr><th scope="row">名詞</th><td>学生です</td><td>学生だ</td><td class="focus">学生である</td></tr><tr><th scope="row">な形容詞</th><td>静かです</td><td>静かだ</td><td class="focus">静かである</td></tr><tr><th scope="row">い形容詞</th><td>高いです</td><td>高い</td><td>高い</td></tr><tr><th scope="row">動詞</th><td>書きます</td><td>書く</td><td>書く</td></tr></tbody></table>
+    </div>
   </div>
 
   <div class="sec">

@@ -116,6 +116,24 @@
   .usage-register, .usage-scene { border-radius: 8px; padding: 10px 12px; margin: 10px 0; background: #F1EEE8; }
   .usage-scene p { margin: 0 0 6px; }
   .usage-scene p:last-child { margin: 0; }
+  .ci { display: grid; gap: 7px; margin: 10px 0; }
+  .ci figure { margin: 0; padding: 8px; border-radius: 9px; background: #FAF8F4; }
+  .ci figcaption { margin-bottom: 4px; font-size: .82rem; color: #544C45; }
+  .ci-flow, .ci-time, .ci-ticks { display: flex; align-items: center; gap: 4px; }
+  .ci-node, .ci-time > *, .ci-ticks span { flex: 1; min-width: 0; overflow-wrap: anywhere; text-align: center; }
+  .ci-node { padding: 6px 3px; border: 1px solid #D8CFC4; border-radius: 7px; background: white; font-size: .86rem; line-height: 1.35; }
+  .ci .focus { color: #79371F; border-color: #A46149; background: #FAECE7; font-weight: 700; }
+  .ci .muted { background: #F1EEE8; border-style: dashed; }
+  .ci .hyp { border-style: dashed; }
+  .ci .long { flex: 1.6; }
+  .ci .short { flex: .7; }
+  .ci-arrow { flex: none; color: #79371F; font-size: .92rem; }
+  .ci-time { position: relative; isolation: isolate; font-size: .83rem; }
+  .ci-time::before { content: ""; position: absolute; inset: auto 0 0; border-bottom: 2px solid #BCAC9F; z-index: -1; }
+  .ci-time > * { padding: 4px 2px 6px; }
+  .ci-time strong { border-bottom: 4px solid #993C1D; color: #79371F; }
+  .ci-time > :last-child { border-bottom: 4px solid #C8856D; }
+  .ci-ticks b { display: block; color: #993C1D; }
 </style>
 </head>
 <body>
@@ -142,19 +160,13 @@
     <div class="lead"><span class="imi-tag">そうなっている</span>変わったあとの様子が、いまも同じ</div>
     <div class="lead"><span class="imi-tag">いつも している</span>毎日のことや、仕事のこと</div>
     <div class="desc">「〜ています」は、動詞のて形に「います」をつけた形です。使い方は三つあります。①「今、雨が降っています」のように、いましている動作。②「ドアが開いています」のように、変わったあとの様子がいまも同じであること。③「毎朝走っています」のように、いつもしていること。②がいちばんまちがえやすいところです。</div>
-    <p class="usage-register"><strong>文体の目安</strong>　会話・文章の両方。「〜ている」が会話では「〜てる」になることがあります。</p>
   </div>
 
   <div class="sec">
     <div class="sec-head"><span class="sec-bar"></span>コアイメージ</div>
-    <div class="usage-scene"><p>部屋の中から音楽が聞こえます。窓は少し前に誰かが開け、今も開いたままです。</p><p><strong>今、妹は自分の部屋で音楽を聞いています。／教室のまどが開いています。</strong></p><p>「聞いています」はいま続いている動作、「開いています」は開いたあとに残っている状態を表します。</p></div>
-    <div class="zu-cap">① 進行：いま、その動作のとちゅう</div>
-    <svg class="zu" viewBox="0 0 460 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="はじめからおわりまでの間に「いま」があり、その動作のとちゅうであることを時間の線で示した図"><defs><marker id="ar" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#2E6B4E"/></marker></defs><marker id="ar2" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#9E9890"/></marker><text x="230" y="26" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2E6B4E" font-family="sans-serif">① いま、その動作のとちゅう</text><rect x="110" y="58" width="240" height="46" rx="8" fill="#E4F1EA" stroke="#2E6B4E" stroke-width="1.5"/><text x="230" y="86" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2E6B4E" font-family="sans-serif">電話で話している</text><text x="356" y="80" text-anchor="start" font-size="10.5" fill="#6B6560" font-family="sans-serif">まだ</text><text x="356" y="96" text-anchor="start" font-size="10.5" fill="#6B6560" font-family="sans-serif">おわらない</text><line x1="110" y1="104" x2="110" y2="144" stroke="#E2DDD6" stroke-width="1" stroke-dasharray="4 4"/><line x1="350" y1="104" x2="350" y2="144" stroke="#E2DDD6" stroke-width="1" stroke-dasharray="4 4"/><line x1="230" y1="104" x2="230" y2="142" stroke="#2E6B4E" stroke-width="1.6"/><text x="110" y="126" text-anchor="middle" font-size="10.5" fill="#6B6560" font-family="sans-serif">はじめた</text><text x="350" y="126" text-anchor="middle" font-size="10.5" fill="#6B6560" font-family="sans-serif">おわる</text><path d="M28 150 L436 150" fill="none" stroke="#9E9890" stroke-width="1.4" marker-end="url(#ar2)"/><circle cx="230" cy="150" r="5" fill="#2E6B4E"/><text x="230" y="172" text-anchor="middle" font-size="11" font-weight="700" fill="#2E6B4E" font-family="sans-serif">いま ここ</text><text x="436" y="140" text-anchor="end" font-size="10.5" fill="#6B6560" font-family="sans-serif">時間</text></svg>
-    <div class="zu-cap">② 結果の状態：変わったあとの様子がつづく</div>
-    <svg class="zu" viewBox="0 0 460 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ある時に様子が変わり、そのあとの状態が今までつづいていることを時間の線で示した図"><defs><marker id="ar" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#2E6B4E"/></marker></defs><marker id="ar2" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#9E9890"/></marker><text x="230" y="26" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2E6B4E" font-family="sans-serif">② 変わったあと、その様子がつづく</text><rect x="28" y="58" width="112" height="46" rx="8" fill="#FAF8F4" stroke="#E2DDD6" stroke-width="1.5"/><text x="84" y="86" text-anchor="middle" font-size="11" fill="#6B6560" font-family="sans-serif">しまっていた</text><rect x="152" y="58" width="278" height="46" rx="8" fill="#E4F1EA" stroke="#2E6B4E" stroke-width="1.5"/><text x="291" y="86" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2E6B4E" font-family="sans-serif">ドアが開いている</text><line x1="146" y1="46" x2="146" y2="146" stroke="#2E6B4E" stroke-width="1.6"/><path d="M28 150 L440 150" fill="none" stroke="#9E9890" stroke-width="1.4" marker-end="url(#ar2)"/><circle cx="146" cy="150" r="5" fill="#2E6B4E"/><text x="300" y="124" text-anchor="middle" font-size="10.5" fill="#6B6560" font-family="sans-serif">ずっと同じ様子</text><text x="146" y="172" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2E6B4E" font-family="sans-serif">この時に開いた</text><text x="424" y="172" text-anchor="end" font-size="11" font-weight="700" fill="#2E6B4E" font-family="sans-serif">いま</text></svg>
-    <div class="zu-cap">③ 習慣：毎日のこと、仕事のこと</div>
-    <svg class="zu" viewBox="0 0 460 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="同じ動作が月曜から金曜までくりかえされ、いまはしていなくてもよいことを示した図"><defs><marker id="ar" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#2E6B4E"/></marker></defs><marker id="ar2" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#9E9890"/></marker><text x="230" y="26" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2E6B4E" font-family="sans-serif">③ くりかえし していること</text><rect x="52" y="52" width="44" height="34" rx="8" fill="#E4F1EA" stroke="#2E6B4E" stroke-width="1.5"/><text x="74" y="74" text-anchor="middle" font-size="10.5" fill="#1C1C1C" font-family="sans-serif">月</text><rect x="132" y="52" width="44" height="34" rx="8" fill="#E4F1EA" stroke="#2E6B4E" stroke-width="1.5"/><text x="154" y="74" text-anchor="middle" font-size="10.5" fill="#1C1C1C" font-family="sans-serif">火</text><rect x="212" y="52" width="44" height="34" rx="8" fill="#E4F1EA" stroke="#2E6B4E" stroke-width="1.5"/><text x="234" y="74" text-anchor="middle" font-size="10.5" fill="#1C1C1C" font-family="sans-serif">水</text><rect x="292" y="52" width="44" height="34" rx="8" fill="#E4F1EA" stroke="#2E6B4E" stroke-width="1.5"/><text x="314" y="74" text-anchor="middle" font-size="10.5" fill="#1C1C1C" font-family="sans-serif">木</text><rect x="372" y="52" width="44" height="34" rx="8" fill="#E4F1EA" stroke="#2E6B4E" stroke-width="1.5"/><text x="394" y="74" text-anchor="middle" font-size="10.5" fill="#1C1C1C" font-family="sans-serif">金</text><path d="M28 110 L440 110" fill="none" stroke="#9E9890" stroke-width="1.4" marker-end="url(#ar2)"/><line x1="74" y1="86" x2="74" y2="108" stroke="#2E6B4E" stroke-width="1.4"/><line x1="154" y1="86" x2="154" y2="108" stroke="#2E6B4E" stroke-width="1.4"/><line x1="234" y1="86" x2="234" y2="108" stroke="#2E6B4E" stroke-width="1.4"/><line x1="314" y1="86" x2="314" y2="108" stroke="#2E6B4E" stroke-width="1.4"/><line x1="394" y1="86" x2="394" y2="108" stroke="#2E6B4E" stroke-width="1.4"/><text x="230" y="140" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2E6B4E" font-family="sans-serif">毎朝、公園を走っています</text><text x="230" y="166" text-anchor="middle" font-size="10.5" fill="#6B6560" font-family="sans-serif">いま走っていなくても、この言い方ができる</text></svg>
-    <div class="zu-note">三つとも形は同じ「〜ています」です。どの意味になるかは、<b>前に来る動詞</b>と<b>文の中のことば</b>できまります。「開く」「消える」「結婚する」のように<b>一回で変わってしまう動詞</b>は、②の「そうなっている」になります。</div>
+    <div class="ci">
+      <figure><figcaption>進行</figcaption><div class="ci-time"><span>聞き始める</span><strong>今も聞いている</strong><span>聞き終わる</span></div></figure><figure><figcaption>結果の状態</figcaption><div class="ci-flow"><span class="ci-node ">窓が開く</span><span class="ci-arrow">→</span><span class="ci-node focus">開いている ━━━</span></div></figure><figure><figcaption>習慣 ・ 毎朝走っている</figcaption><div class="ci-ticks"><span>月<b aria-label="走る">●</b></span><span>火<b aria-label="走る">●</b></span><span>水<b aria-label="走る">●</b></span><span>木<b aria-label="走る">●</b></span><span>金<b aria-label="走る">●</b></span></div></figure>
+    </div>
   </div>
 
   <div class="sec">

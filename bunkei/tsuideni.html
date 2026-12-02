@@ -113,9 +113,16 @@
 
   @media (min-width: 700px)  { .container { zoom: 1.3; } }
   @media (min-width: 1100px) { .container { zoom: 1.5; } }
-  .usage-register, .usage-scene { border-radius: 8px; padding: 10px 12px; margin: 10px 0; background: #F1EEE8; }
-  .usage-scene p { margin: 0 0 6px; }
-  .usage-scene p:last-child { margin: 0; }
+  .core-diagram { display: grid; gap: 8px; margin: 10px 0; }
+  .core-row { margin: 0; padding: 8px; border-radius: 10px; background: #FAF8F4; }
+  .core-row figcaption { margin-bottom: 4px; color: #5D564F; font-size: .82rem; }
+  .core-flow { display: flex; align-items: center; gap: 4px; }
+  .core-node { flex: 1; min-width: 0; padding: 7px 3px; border: 1px solid #D8CFC4; border-radius: 8px; background: #fff; text-align: center; line-height: 1.35; font-weight: 700; font-size: .88rem; overflow-wrap: anywhere; }
+  .core-node.is-focus { border-color: #8C4932; background: #FAECE7; color: #79371F; }
+  .core-arrow { flex: 0 0 auto; min-width: 1.4em; text-align: center; color: #79371F; font-size: .72rem; line-height: 1.15; }
+  .core-arrow span { display: block; font-size: 1.25rem; }
+  .core-row.is-muted .core-node { border-style: dashed; background: #F1EEE8; color: #514A43; }
+  .core-node.is-secondary { flex: .7; font-weight: 400; border-style: dashed; }
 </style>
 </head>
 <body>
@@ -137,21 +144,28 @@
     <div class="sec-head"><span class="sec-bar"></span>意味</div>
     <div class="lead"><span class="imi-tag">付帯</span>「〜をする機会を利用して」</div>
     <div class="desc">主となる用事があって、その<b>機会を利用して</b>別のことをすることを表します。「ついで」は「機会」という意味の名詞です。辞書形なら主な用事の前か途中で、<b>た形なら主な用事のあと</b>にすることを表します。同時にする場合には使えません。</div>
-    <p class="usage-register"><strong>文体の目安</strong>　会話・文章の両方。用事を頼んだり、一度の外出で済ませたことを話したりするときに使います。</p>
   </div>
 
   <div class="sec">
     <div class="sec-head"><span class="sec-bar"></span>コアイメージ</div>
-    <div class="usage-scene">
-      <p>買い物に出たとき、その機会を利用して本屋にも寄りました。</p>
-      <p><strong>買い物のついでに、本屋に寄った。</strong></p>
-      <p>図の大きい丸が買い物で、小さい丸が本屋に寄ることです。文型の前に主な用事を置きます。</p>
+    <div class="core-diagram">
+      <figure class="core-row">
+        <figcaption>途中で</figcaption>
+        <div class="core-flow">
+          <div class="core-node is-secondary">本屋に寄る</div>
+          <div class="core-arrow"><span aria-hidden="true">→</span></div>
+          <div class="core-node is-focus">買い物</div>
+        </div>
+      </figure>
+      <figure class="core-row">
+        <figcaption>用事のあとで</figcaption>
+        <div class="core-flow">
+          <div class="core-node is-focus">買い物</div>
+          <div class="core-arrow"><span aria-hidden="true">→</span></div>
+          <div class="core-node is-secondary">本屋に寄る</div>
+        </div>
+      </figure>
     </div>
-    <div class="zu-cap">① A するついでに B する ＝ Aの途中でBをする</div>
-    <svg class="zu" viewBox="0 0 460 185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="主な用事に向かう途中で別のことをすることを示す図"><defs><marker id="ar" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#3C3489"/></marker></defs><marker id="ar2" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#9E9890"/></marker><path d="M16 158 L440 158" fill="none" stroke="#9E9890" stroke-width="1.4" marker-end="url(#ar2)"/><text x="436" y="178" text-anchor="end" font-size="10.5" font-weight="400" fill="#9E9890" font-family="sans-serif">時間</text><polygon points="30,92 270,92 270,84 300,110.0 270,136 270,128 30,128" fill="#FAF8F4" stroke="#E2DDD6" stroke-width="1.5"/><text x="150.0" y="115.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1C1C1C" font-family="sans-serif">移動・主な用事へ</text><ellipse cx="222" cy="110" rx="30" ry="52" fill="#FFFFFF" stroke="#3C3489" stroke-width="1.8"/><text x="222" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="#3C3489" font-family="sans-serif">副次</text><text x="222" y="120" text-anchor="middle" font-size="12.5" font-weight="700" fill="#3C3489" font-family="sans-serif">B</text><ellipse cx="372" cy="110" rx="58" ry="30" fill="#EEEDFE" stroke="#3C3489" stroke-width="1.8"/><text x="372" y="106" text-anchor="middle" font-size="11.5" font-weight="700" fill="#3C3489" font-family="sans-serif">主要目的</text><text x="372" y="122" text-anchor="middle" font-size="12.5" font-weight="700" fill="#3C3489" font-family="sans-serif">A</text></svg>
-    <div class="zu-cap">② A したついでに B する ＝ Aのあとに B をする</div>
-    <svg class="zu" viewBox="0 0 460 185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="主な用事を終えたあとに別のことをすることを示す図"><defs><marker id="ar" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#3C3489"/></marker></defs><marker id="ar2" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#9E9890"/></marker><path d="M16 158 L440 158" fill="none" stroke="#9E9890" stroke-width="1.4" marker-end="url(#ar2)"/><text x="436" y="178" text-anchor="end" font-size="10.5" font-weight="400" fill="#9E9890" font-family="sans-serif">時間</text><polygon points="30,92 180,92 180,84 210,110.0 180,136 180,128 30,128" fill="#FAF8F4" stroke="#E2DDD6" stroke-width="1.5"/><text x="105.0" y="115.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1C1C1C" font-family="sans-serif">移動</text><ellipse cx="288" cy="110" rx="58" ry="30" fill="#EEEDFE" stroke="#3C3489" stroke-width="1.8"/><text x="288" y="106" text-anchor="middle" font-size="11.5" font-weight="700" fill="#3C3489" font-family="sans-serif">主要目的</text><text x="288" y="122" text-anchor="middle" font-size="12.5" font-weight="700" fill="#3C3489" font-family="sans-serif">A</text><ellipse cx="398" cy="110" rx="30" ry="52" fill="#FFFFFF" stroke="#3C3489" stroke-width="1.8"/><text x="398" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="#3C3489" font-family="sans-serif">副次</text><text x="398" y="120" text-anchor="middle" font-size="12.5" font-weight="700" fill="#3C3489" font-family="sans-serif">B</text></svg>
-    <div class="zu-note">大きいほうが<b>主な用事</b>、小さいほうが<b>ついでにすること</b>です。大きさが逆にならないよう注意してください。</div>
   </div>
 
   <div class="sec">

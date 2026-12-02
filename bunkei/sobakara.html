@@ -121,24 +121,6 @@
   .core-steps strong { display: block; margin-bottom: 4px; }
   .core-example { margin: 0; padding: 10px; border-radius: 8px; background: #FAEEDA; }
   @media (max-width: 520px) { .core-steps { grid-template-columns: 1fr; } }
-  .ci { display: grid; gap: 7px; margin: 10px 0; }
-  .ci figure { margin: 0; padding: 8px; border-radius: 9px; background: #FAF8F4; }
-  .ci figcaption { margin-bottom: 4px; font-size: .82rem; color: #544C45; }
-  .ci-flow, .ci-time, .ci-ticks { display: flex; align-items: center; gap: 4px; }
-  .ci-node, .ci-time > *, .ci-ticks span { flex: 1; min-width: 0; overflow-wrap: anywhere; text-align: center; }
-  .ci-node { padding: 6px 3px; border: 1px solid #D8CFC4; border-radius: 7px; background: white; font-size: .86rem; line-height: 1.35; }
-  .ci .focus { color: #79371F; border-color: #A46149; background: #FAECE7; font-weight: 700; }
-  .ci .muted { background: #F1EEE8; border-style: dashed; }
-  .ci .hyp { border-style: dashed; }
-  .ci .long { flex: 1.6; }
-  .ci .short { flex: .7; }
-  .ci-arrow { flex: none; color: #79371F; font-size: .92rem; }
-  .ci-time { position: relative; isolation: isolate; font-size: .83rem; }
-  .ci-time::before { content: ""; position: absolute; inset: auto 0 0; border-bottom: 2px solid #BCAC9F; z-index: -1; }
-  .ci-time > * { padding: 4px 2px 6px; }
-  .ci-time strong { border-bottom: 4px solid #993C1D; color: #79371F; }
-  .ci-time > :last-child { border-bottom: 4px solid #C8856D; }
-  .ci-ticks b { display: block; color: #993C1D; }
 </style>
 </head>
 <body>
@@ -165,9 +147,29 @@
 
   <div class="sec">
     <div class="sec-head"><span class="sec-bar"></span>コアイメージ</div>
-    <div class="ci">
-      <figure><figcaption>くり返し ↻</figcaption><div class="ci-flow"><span class="ci-node ">覚える</span><span class="ci-arrow">▸</span><span class="ci-node ">忘れる</span><span class="ci-arrow">→</span><span class="ci-node ">覚え直す</span><span class="ci-arrow">▸</span><span class="ci-node focus">また忘れる</span></div></figure>
-    </div>
+    <figure style="margin:8px auto;max-width:360px">
+      <svg viewBox="0 0 340 190" width="340" height="190" style="display:block;width:100%;height:auto" role="img" aria-labelledby="soba-loop-title soba-loop-desc" xmlns="http://www.w3.org/2000/svg">
+        <title id="soba-loop-title">掃除しても、また汚れて元に戻る</title>
+        <desc id="soba-loop-desc">掃除する、きれいになる、すぐ汚れる、また掃除する、という循環を描いた図。掃除してもきれいな状態が続かない。</desc>
+        <defs><marker id="soba-loop-arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 6 3 0 6Z" fill="#8D4028"/></marker></defs>
+        <g stroke="#8D4028" stroke-width="2.5" fill="none" marker-end="url(#soba-loop-arrow)">
+          <path d="M231 38 C282 42 300 58 300 75"/>
+          <path d="M278 116 C268 141 242 157 231 157"/>
+          <path d="M110 157 C51 157 36 127 36 103 C36 65 60 43 110 38"/>
+        </g>
+        <g stroke="#D8CFC4" fill="#FFF">
+          <rect x="115" y="20" width="110" height="34" rx="9"/>
+          <rect x="242" y="80" width="91" height="34" rx="9"/>
+        </g>
+        <rect x="115" y="140" width="110" height="34" rx="9" stroke="#A46149" fill="#FAECE7"/>
+        <g text-anchor="middle" font-family="sans-serif" font-size="15" font-weight="700" fill="#2D2723">
+          <text x="170" y="42">掃除する</text>
+          <text x="287" y="102">きれい</text>
+          <text x="170" y="162" fill="#79371F">すぐ汚れる</text>
+          <text x="158" y="102" fill="#79371F">きれいが続かない</text>
+        </g>
+      </svg>
+    </figure>
   </div>
 
   <div class="sec">

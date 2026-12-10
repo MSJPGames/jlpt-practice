@@ -43,6 +43,19 @@
   ruby rt{font-size:.6em}
   footer{margin-top:20px;font-size:.85rem}
   @media(max-width:390px){.visuals{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .stroke-player{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin:12px 0;padding:12px;background:var(--bg);border-radius:12px}
+  .stroke-player[hidden]{display:none}
+  .stroke-player .stroke{width:124px;margin:0;background:#fff}
+  .stroke-ink{stroke:var(--red);stroke-width:5}
+  .stroke-player button{min-height:44px;padding:6px 13px;border:0;border-radius:8px;background:var(--accent);color:white;font:inherit;font-weight:700;cursor:pointer}
+  .stroke-player button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+  .stroke-player button:disabled{opacity:.7;cursor:default}
+  .forms{grid-template-columns:repeat(auto-fit,minmax(76px,1fr))}
+  .sun-figure{display:grid;place-items:center;width:100%;max-width:110px;aspect-ratio:1;margin:0 auto 4px;background:#fff}
+  .sun-icon{position:relative;display:block;width:68%;aspect-ratio:1;background:repeating-conic-gradient(from -7deg,#C47817 0 14deg,transparent 14deg 45deg);border-radius:50%}
+  .sun-icon::before,.sun-icon::after{content:'';position:absolute;border-radius:50%}
+  .sun-icon::before{inset:15%;background:#fff}
+  .sun-icon::after{inset:24%;background:#F4BE4F;border:2px solid #A96312}
 </style>
 </head>
 <body>
@@ -70,6 +83,17 @@
     <dt>字の構成</dt><dd>日そのものが部首です。偏と旁（つくり）に分かれません。</dd>
   </dl>
   <p class="note">赤い線が、その順番で書く画です。</p>
+  <div class="stroke-player" hidden>
+    <svg class="stroke" viewBox="0 0 109 109" role="img" aria-label="日の筆順アニメーション">
+      <path class="guide" d="M54.5 0v109M0 54.5h109"/>
+      <g class="trace"><path d="M31.5,24.5c1.12,1.12,1.74,2.75,1.74,4.75c0,1.6-0.16,38.11-0.09,53.5c0.02,3.82,0.05,6.35,0.09,6.75"/><path d="M33.48,26c0.8-0.05,37.67-3.01,40.77-3.25c3.19-0.25,5,1.75,5,4.25c0,4-0.22,40.84-0.23,56c0,3.48,0,5.72,0,6"/><path d="M34.22,55.25c7.78-0.5,35.9-2.5,44.06-2.75"/><path d="M34.23,86.5c10.52-0.75,34.15-2.12,43.81-2.25"/></g>
+      <g class="trace stroke-ink"><path d="M31.5,24.5c1.12,1.12,1.74,2.75,1.74,4.75c0,1.6-0.16,38.11-0.09,53.5c0.02,3.82,0.05,6.35,0.09,6.75" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" opacity="0"/><path d="M33.48,26c0.8-0.05,37.67-3.01,40.77-3.25c3.19-0.25,5,1.75,5,4.25c0,4-0.22,40.84-0.23,56c0,3.48,0,5.72,0,6" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" opacity="0"/><path d="M34.22,55.25c7.78-0.5,35.9-2.5,44.06-2.75" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" opacity="0"/><path d="M34.23,86.5c10.52-0.75,34.15-2.12,43.81-2.25" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" opacity="0"/></g>
+    </svg>
+    <div>
+      <button type="button" id="play-strokes">筆順を再生</button>
+      <p class="note" id="stroke-status" role="status">1画目から順に再生します。</p>
+    </div>
+  </div>
   <div class="visuals"><figure><svg class="stroke" viewBox="0 0 109 109" aria-hidden="true"><path class="guide" d="M54.5 0v109M0 54.5h109"/><g class="trace"><path class="active" d="M31.5,24.5c1.12,1.12,1.74,2.75,1.74,4.75c0,1.6-0.16,38.11-0.09,53.5c0.02,3.82,0.05,6.35,0.09,6.75"/></g></svg><figcaption>1画目<br>左の縦</figcaption></figure>
 <figure><svg class="stroke" viewBox="0 0 109 109" aria-hidden="true"><path class="guide" d="M54.5 0v109M0 54.5h109"/><g class="trace"><path d="M31.5,24.5c1.12,1.12,1.74,2.75,1.74,4.75c0,1.6-0.16,38.11-0.09,53.5c0.02,3.82,0.05,6.35,0.09,6.75"/><path class="active" d="M33.48,26c0.8-0.05,37.67-3.01,40.77-3.25c3.19-0.25,5,1.75,5,4.25c0,4-0.22,40.84-0.23,56c0,3.48,0,5.72,0,6"/></g></svg><figcaption>2画目<br>上から右へ折れる線</figcaption></figure>
 <figure><svg class="stroke" viewBox="0 0 109 109" aria-hidden="true"><path class="guide" d="M54.5 0v109M0 54.5h109"/><g class="trace"><path d="M31.5,24.5c1.12,1.12,1.74,2.75,1.74,4.75c0,1.6-0.16,38.11-0.09,53.5c0.02,3.82,0.05,6.35,0.09,6.75"/><path d="M33.48,26c0.8-0.05,37.67-3.01,40.77-3.25c3.19-0.25,5,1.75,5,4.25c0,4-0.22,40.84-0.23,56c0,3.48,0,5.72,0,6"/><path class="active" d="M34.22,55.25c7.78-0.5,35.9-2.5,44.06-2.75"/></g></svg><figcaption>3画目<br>中の横</figcaption></figure>
@@ -80,6 +104,7 @@
   <h2>字形の起源</h2>
   <p>太陽の姿をかたどった象形文字です。古い字形にも、輪郭と内側のしるしが見られます。</p>
   <div class="visuals forms">
+    <figure><span class="sun-figure" aria-hidden="true"><span class="sun-icon"></span></span><figcaption>もとになった太陽</figcaption></figure>
     <figure><a href="https://commons.wikimedia.org/wiki/File:日-oracle.svg"><img src="https://upload.wikimedia.org/wikipedia/commons/4/44/%E6%97%A5-oracle.svg" width="110" height="110" alt="輪郭の中にしるしがある甲骨文字の日"></a><figcaption>甲骨文字</figcaption></figure>
     <figure><a href="https://commons.wikimedia.org/wiki/File:日-bronze.svg"><img src="https://upload.wikimedia.org/wikipedia/commons/4/45/%E6%97%A5-bronze.svg" width="110" height="110" alt="金文で書かれた日"></a><figcaption>金文</figcaption></figure>
     <figure><a href="https://commons.wikimedia.org/wiki/File:日-seal.svg"><img src="https://upload.wikimedia.org/wikipedia/commons/3/30/%E6%97%A5-seal.svg" width="110" height="110" alt="篆書で書かれた日"></a><figcaption>篆書（小篆）</figcaption></figure>
@@ -119,5 +144,38 @@
 </section>
 <footer>参考：<a href="https://www.kanjipedia.jp/kanji/0005435400">漢字ペディア「日」</a>・<a href="https://kanjivg.tagaini.net/">筆順データ KanjiVG（CC BY-SA 3.0）</a>・古い字形は各画像の出典ページを参照。</footer>
 </main>
+<script>
+  const player = document.querySelector('.stroke-player');
+  const play = document.querySelector('#play-strokes');
+  const status = document.querySelector('#stroke-status');
+  const ink = [...player.querySelectorAll('.stroke-ink path')];
+  let animations = [];
+
+  if (typeof Element.prototype.animate === 'function') {
+    player.hidden = false;
+    play.addEventListener('click', async () => {
+      play.disabled = true;
+      status.textContent = '筆順を再生中';
+      animations.forEach(animation => animation.cancel());
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let delay = 0;
+      animations = ink.map((path, index) => {
+        const duration = reducedMotion ? 1 : [450, 780, 390, 430][index];
+        const animation = path.animate(
+          [{strokeDashoffset: 1, opacity: 1}, {strokeDashoffset: 0, opacity: 1}],
+          {duration, delay, fill: 'forwards'}
+        );
+        delay += duration + (reducedMotion ? 0 : 160);
+        return animation;
+      });
+      try {
+        await Promise.all(animations.map(animation => animation.finished));
+        status.textContent = '4画の再生が終わりました。';
+      } finally {
+        play.disabled = false;
+      }
+    });
+  }
+</script>
 </body>
 </html>

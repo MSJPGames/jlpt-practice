@@ -39,78 +39,99 @@
   .ccount{font-size:12px;font-weight:700;color:var(--cd);background:var(--cs);border-radius:999px;padding:3px 10px;}
   .carrow{font-size:18px;color:var(--ca);}
 
-  /* PC・タブレットなど広い画面では、スマホ用レイアウトのまま全体を拡大して見やすくする */
-  @media (min-width: 700px)  { .container { zoom: 1.3; } }
-  @media (min-width: 1100px) { .container { zoom: 1.5; } }
+  .container{max-width:900px;}
+  h1,.sub{text-align:left;}
+  .jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;}
+  .jump a{display:inline-flex;align-items:center;min-height:44px;padding:6px 14px;border:1px solid var(--border);
+    border-radius:999px;background:var(--surface);color:var(--accent-deep);font-weight:700;text-decoration:none;}
+  section{margin-top:24px;scroll-margin-top:16px;}
+  h2{font-size:1.15rem;margin-bottom:8px;}
+  .cards{display:grid;gap:8px;}
+  .cards .card{margin:0;min-height:64px;}
+  .card:hover,.jump a:hover{border-color:var(--accent);background:var(--accent-soft);}
+  a:focus-visible{outline:3px solid var(--accent);outline-offset:3px;}
+  .ccount{white-space:nowrap;}
+  .note{margin-top:8px;}
+  @media (min-width:600px){
+    .cards{grid-template-columns:repeat(2,minmax(0,1fr));}
+  }
+  @media (min-width:850px){
+    #jlpt .cards,#grade .cards{grid-template-columns:repeat(3,minmax(0,1fr));}
+  }
 </style></head>
 <body><div class="container">
   <div class="topbar"><a href="index.html" class="back">‹ トップ</a></div>
-  <h1>漢字一覧</h1>
-  <div class="sub">JLPTレベル別と、学年別の常用漢字</div>
+  <main><h1>漢字一覧</h1>
+  <p class="sub">レベルや学年から漢字を探す・漢検の問題を練習する</p>
+  <nav class="jump" aria-label="漢字一覧のメニュー">
+    <a href="#jlpt">JLPT</a>
+    <a href="#grade">学年別</a>
+    <a href="#kanken">漢検</a>
+  </nav>
 
-  <div class="label">JLPTレベル別（目安）</div>
+  <section id="jlpt" aria-labelledby="jlpt-title"><h2 id="jlpt-title">JLPTレベル別（目安）</h2><div class="cards">
   <a href="kanji_n5.html" class="card" style="--ca:#3B6D11;--cs:#EAF3DE;--cd:#2C520C;">
     <span class="cbadge">N5</span>
     <div class="cinfo"><div class="cname">N5の漢字</div><div class="csub">入門</div></div>
-    <span class="ccount">79字</span><span class="carrow">›</span></a>
+    <span class="ccount">79字</span><span class="carrow" aria-hidden="true">›</span></a>
   <a href="kanji_n4.html" class="card" style="--ca:#185FA5;--cs:#E6F1FB;--cd:#0E436F;">
     <span class="cbadge">N4</span>
     <div class="cinfo"><div class="cname">N4の漢字</div><div class="csub">初級</div></div>
-    <span class="ccount">166字</span><span class="carrow">›</span></a>
+    <span class="ccount">166字</span><span class="carrow" aria-hidden="true">›</span></a>
   <a href="kanji_n3.html" class="card" style="--ca:#3C3489;--cs:#EEEDFE;--cd:#2A2566;">
     <span class="cbadge">N3</span>
     <div class="cinfo"><div class="cname">N3の漢字</div><div class="csub">中級</div></div>
-    <span class="ccount">367字</span><span class="carrow">›</span></a>
+    <span class="ccount">367字</span><span class="carrow" aria-hidden="true">›</span></a>
   <a href="kanji_n2.html" class="card" style="--ca:#8A6A12;--cs:#F6EFD9;--cd:#5E4708;">
     <span class="cbadge">N2</span>
     <div class="cinfo"><div class="cname">N2の漢字</div><div class="csub">中上級</div></div>
-    <span class="ccount">367字</span><span class="carrow">›</span></a>
+    <span class="ccount">367字</span><span class="carrow" aria-hidden="true">›</span></a>
   <a href="kanji_n1.html" class="card" style="--ca:#A0392E;--cs:#F7E6E2;--cd:#6E251D;">
     <span class="cbadge">N1</span>
     <div class="cinfo"><div class="cname">N1の漢字</div><div class="csub">上級</div></div>
-    <span class="ccount">1232字</span><span class="carrow">›</span></a>
-  <div class="note">※ JLPTは出題漢字を公式発表していません。レベル分けは一般的な目安です。</div>
+    <span class="ccount">1232字</span><span class="carrow" aria-hidden="true">›</span></a>
+  </div><div class="note">※ JLPTは出題漢字を公式発表していません。レベル分けは一般的な目安です。</div>
 
-  <div class="label">学年別（常用漢字）</div>
+  </section><section id="grade" aria-labelledby="grade-title"><h2 id="grade-title">学年別の漢字</h2><div class="cards">
   <a href="kanji_g1.html" class="card" style="--ca:#1F6F6B;--cs:#DFF0EE;--cd:#124B48;">
     <span class="cbadge">1年</span>
-    <div class="cinfo"><div class="cname">小学1年</div><div class="csub"></div></div>
-    <span class="ccount">80字</span><span class="carrow">›</span></a>
+    <div class="cinfo"><div class="cname">小学1年</div></div>
+    <span class="ccount">80字</span><span class="carrow" aria-hidden="true">›</span></a>
   <a href="kanji_g2.html" class="card" style="--ca:#1F6F6B;--cs:#DFF0EE;--cd:#124B48;">
     <span class="cbadge">2年</span>
-    <div class="cinfo"><div class="cname">小学2年</div><div class="csub"></div></div>
-    <span class="ccount">160字</span><span class="carrow">›</span></a>
+    <div class="cinfo"><div class="cname">小学2年</div></div>
+    <span class="ccount">160字</span><span class="carrow" aria-hidden="true">›</span></a>
   <a href="kanji_g3.html" class="card" style="--ca:#1F6F6B;--cs:#DFF0EE;--cd:#124B48;">
     <span class="cbadge">3年</span>
-    <div class="cinfo"><div class="cname">小学3年</div><div class="csub"></div></div>
-    <span class="ccount">200字</span><span class="carrow">›</span></a>
+    <div class="cinfo"><div class="cname">小学3年</div></div>
+    <span class="ccount">200字</span><span class="carrow" aria-hidden="true">›</span></a>
   <a href="kanji_g4.html" class="card" style="--ca:#1F6F6B;--cs:#DFF0EE;--cd:#124B48;">
     <span class="cbadge">4年</span>
-    <div class="cinfo"><div class="cname">小学4年</div><div class="csub"></div></div>
-    <span class="ccount">200字</span><span class="carrow">›</span></a>
+    <div class="cinfo"><div class="cname">小学4年</div></div>
+    <span class="ccount">200字</span><span class="carrow" aria-hidden="true">›</span></a>
   <a href="kanji_g5.html" class="card" style="--ca:#1F6F6B;--cs:#DFF0EE;--cd:#124B48;">
     <span class="cbadge">5年</span>
-    <div class="cinfo"><div class="cname">小学5年</div><div class="csub"></div></div>
-    <span class="ccount">185字</span><span class="carrow">›</span></a>
+    <div class="cinfo"><div class="cname">小学5年</div></div>
+    <span class="ccount">185字</span><span class="carrow" aria-hidden="true">›</span></a>
   <a href="kanji_g6.html" class="card" style="--ca:#1F6F6B;--cs:#DFF0EE;--cd:#124B48;">
     <span class="cbadge">6年</span>
-    <div class="cinfo"><div class="cname">小学6年</div><div class="csub"></div></div>
-    <span class="ccount">181字</span><span class="carrow">›</span></a>
+    <div class="cinfo"><div class="cname">小学6年</div></div>
+    <span class="ccount">181字</span><span class="carrow" aria-hidden="true">›</span></a>
   <a href="kanji_secondary.html" class="card" style="--ca:#1F6F6B;--cs:#DFF0EE;--cd:#124B48;">
     <span class="cbadge">中〜</span>
     <div class="cinfo"><div class="cname">中学以降</div><div class="csub">教育漢字を除く常用漢字</div></div>
-    <span class="ccount">1134字</span><span class="carrow">›</span></a>
-  <div class="note">文部科学省「学年別漢字配当表」にもとづく（2020年改訂前の版。改訂で都道府県20字が4〜6年に加わり教育漢字は計1,026字）。</div>
+    <span class="ccount">1134字</span><span class="carrow" aria-hidden="true">›</span></a>
+  </div><div class="note">文部科学省「学年別漢字配当表」にもとづく（2020年改訂前の版。改訂で都道府県20字が4〜6年に加わり教育漢字は計1,026字）。</div>
 
-  <div class="label">漢字検定</div>
+  </section><section id="kanken" aria-labelledby="kanken-title"><h2 id="kanken-title">漢字検定</h2><div class="cards">
   <a href="kanji_kanken.html" class="card" style="--ca:#1F6F6B;--cs:#DFF0EE;--cd:#124B48;">
     <span class="cbadge">漢検</span>
     <div class="cinfo"><div class="cname">級別で見る</div><div class="csub">10級〜5級は学年に対応／4級以上は準備中</div></div>
-    <span class="carrow">›</span></a>
+    <span class="carrow" aria-hidden="true">›</span></a>
   <a href="kanji_kanken_drill.html" class="card" style="--ca:#A0392E;--cs:#F7E6E2;--cd:#6E251D;">
     <span class="cbadge">練習</span>
-    <div class="cinfo"><div class="cname">問題形式で練習する</div><div class="csub">読み・書き取り・部首・熟語の構成・対義/類義・四字熟語（10級〜2級・自己採点）</div></div>
-    <span class="carrow">›</span></a>
+    <div class="cinfo"><div class="cname">漢検ドリルを始める</div><div class="csub">読み・書き取り・部首・熟語の構成・対義/類義・四字熟語（10級〜2級・自己採点）</div></div>
+    <span class="carrow" aria-hidden="true">›</span></a>
 
-  <div class="foot">© 2025 JLPT Practice ・ 漢字データ：<a href="https://github.com/davidluzgouveia/kanji-data" target="_blank" rel="noopener">kanji-data</a></div>
+  </div></section></main><div class="foot">© 2025 JLPT Practice ・ 漢字データ：<a href="https://github.com/davidluzgouveia/kanji-data" target="_blank" rel="noopener">kanji-data</a></div>
 </div></body></html>

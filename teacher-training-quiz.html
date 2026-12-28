@@ -642,6 +642,8 @@ quiz.addEventListener('click',function(e){
     if(!correct) ch.classList.add('wrong');
     byk[cur.kubun].t++;
     if(correct){right++;byk[cur.kubun].r++;} else {wrong++; review.push(cur);}
+    quiz.querySelector('.s-ok').textContent='正 '+right;
+    quiz.querySelector('.s-ng').textContent='誤 '+wrong;
     var exp=document.getElementById('exp'); exp.innerHTML='<b>'+(correct?'正解':'不正解')+'</b>　'+esc(it.exp); exp.classList.add('show');
     exp.append('（'+it.topic+'）');
     document.getElementById('next').classList.add('show');
